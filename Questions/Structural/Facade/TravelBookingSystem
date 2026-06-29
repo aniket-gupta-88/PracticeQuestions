@@ -1,0 +1,108 @@
+Question 1 (Medium-Hard)
+Travel Booking System
+
+Pattern: Facade
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building a travel booking platform.
+
+A user wants to book an entire trip.
+
+Internally, the system consists of multiple independent services.
+
+Services
+
+FlightService
+HotelService
+CabService
+PaymentService
+NotificationService
+
+Each service exposes its own APIs.
+
+Example
+
+FlightService
+searchFlights()
+bookFlight()
+cancelFlight()
+
+HotelService
+searchHotels()
+bookRoom()
+cancelRoom()
+
+CabService
+bookCab()
+cancelCab()
+
+PaymentService
+pay()
+refund()
+
+NotificationService
+sendEmail()
+sendSMS()
+
+Requirements
+Client should not interact with every service individually.
+Instead, provide one facade
+TravelBookingFacade that exposes
+
+bookTrip(TripRequest request)
+cancelTrip(String bookingId)
+
+Booking Flow
+
+Validate Request
+↓
+Search Flight
+↓
+Reserve Flight
+↓
+Reserve Hotel
+↓
+Reserve Cab
+↓
+Process Payment
+↓
+Send Confirmation
+
+Failure Handling
+
+If
+Hotel Booking
+fails
+Cancel Flight
+Refund Payment (if already paid)
+
+Notify User
+
+If
+Payment
+fails
+Cancel Flight
+Cancel Hotel
+Cancel Cab
+
+Folder Structure
+
+FlightService.java
+HotelService.java
+CabService.java
+PaymentService.java
+NotificationService.java
+TripRequest.java
+TravelBookingFacade.java
+Main.java
+
+Interview Follow-ups
+
+Why is this a Facade and not a Mediator?
+Should the Facade contain business logic?
+Where should rollback logic live?
+How would you make booking asynchronous?
+How would you implement Saga on top of this?

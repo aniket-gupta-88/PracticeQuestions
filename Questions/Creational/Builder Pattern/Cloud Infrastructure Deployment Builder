@@ -1,0 +1,107 @@
+Question 2 (Hard)
+Cloud Infrastructure Deployment Builder
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Imagine you're building a simplified AWS deployment service.
+
+Users can create virtual server deployments.
+
+Mandatory Fields
+
+deploymentName
+region
+instanceType
+operatingSystem
+
+Optional Fields
+
+cpu
+ram
+storage
+backupEnabled
+monitoringEnabled
+autoScalingEnabled
+loadBalancerEnabled
+securityGroups
+firewallRules
+tags
+sshKey
+publicIP
+spotInstance
+iamRole
+userDataScript
+Validation Rules
+
+CPU > 0
+RAM > 0
+Storage > 0
+AutoScaling requires Monitoring.
+Load Balancer requires Public IP.
+Spot Instance cannot have Auto Recovery.
+Linux requires SSH Key.
+Windows cannot use shell script.
+Tags should be immutable.
+
+Methods
+builder()
+
+cpu()
+
+ram()
+
+storage()
+
+enableMonitoring()
+
+enableAutoScaling()
+
+enableBackup()
+
+enableLoadBalancer()
+
+securityGroup()
+
+firewallRule()
+
+tag()
+
+publicIP()
+
+sshKey()
+
+userData()
+
+build()
+Example
+Deployment deployment = Deployment.builder()
+        .name("PaymentService")
+        .region("ap-south-1")
+        .instanceType("t3.medium")
+        .operatingSystem("Linux")
+        .cpu(4)
+        .ram(8)
+        .storage(100)
+        .enableMonitoring(true)
+        .enableAutoScaling(true)
+        .publicIP(true)
+        .sshKey("payment.pem")
+        .tag("env","prod")
+        .build();
+
+Requirements
+
+Deployment object must be immutable.
+Validate everything inside build().
+Throw appropriate exceptions on invalid configurations.
+No setters.
+Builder should support fluent chaining.
+Collections (tags, security groups, firewall rules) should be defensively copied.
+
+
+Interview Follow-ups
+Why not use a telescoping constructor?
+How would you create predefined deployment templates (e.g., Basic, Production, Enterprise)?
+How can Builder work with inheritance?
+How would you serialize this immutable object?
+How would you make the Builder thread-safe, if needed?

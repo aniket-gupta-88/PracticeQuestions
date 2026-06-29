@@ -1,0 +1,101 @@
+Question 1 (Medium-Hard)
+Organization Hierarchy Management
+
+Pattern: Composite
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building an HR Management System.
+
+An organization consists of departments.
+
+Each department may contain
+Employees
+Sub-departments
+
+A sub-department may again contain
+Employees
+More sub-departments
+
+forming a tree structure.
+
+Component
+
+Every organization node should support
+
+getName()
+printHierarchy()
+calculateSalary()
+employeeCount()
+
+Leaf
+Employee
+
+Contains
+employeeId
+name
+designation
+salary
+
+Composite
+Department
+
+Contains
+
+departmentName
+
+List<OrganizationComponent>
+Example Hierarchy
+Head Office
+│
+├── Engineering
+│   ├── Backend
+│   │      ├── Alice
+│   │      └── Bob
+│   │
+│   └── Frontend
+│          └── Charlie
+│
+├── HR
+│      └── David
+│
+└── Finance
+       ├── Eva
+       └── Frank
+
+Requirements
+
+Support
+add(component)
+remove(component)
+printHierarchy()
+calculateSalary()
+employeeCount()
+findEmployee(employeeId)
+
+Example
+
+engineering.calculateSalary();
+returns
+Backend salaries
+
++
+
+Frontend salaries
+
+Folder Structure
+
+OrganizationComponent.java
+Employee.java
+Department.java
+Main.java
+
+Interview Follow-ups
+
+Why Composite instead of inheritance?
+How do you prevent cycles?
+What is the time complexity of salary calculation?
+Should leaf support add() and remove()?
+How would you search efficiently?

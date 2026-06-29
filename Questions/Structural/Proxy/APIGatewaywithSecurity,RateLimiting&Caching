@@ -1,0 +1,81 @@
+Question 2 (Hard)
+API Gateway with Security, Rate Limiting & Caching
+
+Pattern: Proxy
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building an API Gateway that sits in front of backend services.
+Clients should never call the backend service directly.
+Instead, every request goes through an API Proxy.
+
+Backend Service
+
+public interface ProductService {
+    Product getProduct(long id);
+    List<Product> search(String keyword);
+    Product create(Product product);
+    void delete(long id);
+}
+Proxy Responsibilities
+
+Before forwarding requests
+
+Authenticate JWT token.
+Check user roles.
+Apply rate limiting.
+Log request.
+Cache GET responses.
+Reject blocked users.
+Measure response time.
+
+Client Code
+ProductService service = new ProductServiceProxy( new ProductServiceImpl());
+
+service.getProduct(100);
+
+Client must never interact directly with
+
+ProductServiceImpl
+Rules
+
+Authentication
+
+Missing Token → Reject
+Authorization
+Only ADMIN can delete
+
+Rate Limiter
+100 requests/minute/user
+Caching
+Cache getProduct()
+TTL = 5 minutes
+
+Logging
+Log every request
+Metrics
+Execution Time
+
+Folder Structure
+
+Product.java
+ProductService.java
+ProductServiceImpl.java
+ProductServiceProxy.java
+AuthService.java
+RateLimiter.java
+CacheManager.java
+Logger.java
+MetricsCollector.java
+Main.java
+
+Interview Follow-ups
+
+Why is this a Proxy and not a Decorator?
+Which checks should happen first (authentication, rate limiting, caching)?
+Should cache be inside the proxy or a separate component?
+How would you support distributed rate limiting?
+How would Spring Security or an API Gateway like Kong/NGINX implement similar behavior?
+How would you prevent cache stampedes?

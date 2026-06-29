@@ -1,0 +1,87 @@
+Question 1 (Medium-Hard)
+Multi-Channel Notification System
+
+Pattern: Bridge
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building an enterprise notification platform.
+
+There are multiple notification types and multiple delivery channels.
+
+Both should evolve independently.
+
+Notification Types (Abstraction)
+Alert
+Warning
+Critical Alert
+
+Promotional
+
+OTP Notification
+Delivery Channels (Implementation)
+Email
+SMS
+Push Notification
+Slack
+WhatsApp
+
+Every notification should support
+
+send(String message)
+Example
+
+Notification notification = new AlertNotification( new EmailChannel());
+
+notification.send("CPU Usage High");
+
+Another combination
+
+Notification notification = new CriticalNotification(new SlackChannel());
+
+notification.send("Database Down");
+
+Requirements
+
+Support every combination without creating classes like
+
+AlertEmailNotification
+AlertSMSNotification
+CriticalSlackNotification
+OTPWhatsAppNotification
+
+Future Requirement
+
+Business may introduce
+New Notification Type
+MaintenanceNotification
+or
+New Channel
+Microsoft Teams
+Neither should require modifying existing classes.
+
+Folder Structure
+
+Notification.java
+AlertNotification.java
+WarningNotification.java
+CriticalNotification.java
+PromotionNotification.java
+OTPNotification.java
+NotificationChannel.java
+EmailChannel.java
+SMSChannel.java
+PushChannel.java
+SlackChannel.java
+WhatsAppChannel.java
+Main.java
+
+Interview Follow-ups
+
+Why Bridge instead of Strategy?
+Why not inheritance?
+What happens when a new channel is added?
+What happens when a new notification type is added?
+Which class owns the business logic?

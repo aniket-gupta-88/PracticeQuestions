@@ -1,0 +1,1 @@
+public record Metadata(String fileName, String fileType, long sizeInBytes) {}

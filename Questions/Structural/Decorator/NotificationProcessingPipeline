@@ -1,0 +1,103 @@
+Question 1 (Medium-Hard)
+Notification Processing Pipeline
+
+Pattern: Decorator
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building a notification service.
+
+The system supports sending notifications through multiple channels.
+
+Base notification types:
+
+Email
+SMS
+
+Push Notification
+
+Every notification implements
+send(String message)
+Business now wants optional features that can be enabled independently.
+Possible enhancements
+Logging
+
+Retry (3 retries)
+
+Encryption
+Compression
+Rate Limiting
+Metrics Collection
+
+Example
+
+A notification may look like
+Email
+or
+Email
++ Logging
+or
+Email
++ Retry
++ Logging
+or
+SMS
++ Encryption
++ Logging
++ Metrics
+or
+Push
++ Compression
++ Retry
++ Logging
+
+Every combination should work.
+
+Requirements
+
+Client should be able to compose decorators like
+
+Notification notification =
+    new LoggingDecorator(
+        new RetryDecorator(
+            new EncryptionDecorator(
+                new EmailNotification()
+            )
+        ));
+
+Calling
+
+notification.send("Payment Successful");
+
+should execute decorators in the correct order.
+
+Constraints
+Decorators should be reusable.
+Adding a new decorator should not modify existing decorators.
+Base notification classes should remain unchanged.
+Preserve Open-Closed Principle.
+
+Folder Structure
+
+Notification.java
+EmailNotification.java
+SMSNotification.java
+PushNotification.java
+NotificationDecorator.java
+LoggingDecorator.java
+RetryDecorator.java
+EncryptionDecorator.java
+CompressionDecorator.java
+MetricsDecorator.java
+RateLimitDecorator.java
+Main.java
+
+Interview Follow-ups
+
+Why Decorator instead of inheritance?
+What determines the execution order?
+How would Spring AOP solve a similar problem?
+Can decorators be removed at runtime?
+Difference between Decorator and Proxy?

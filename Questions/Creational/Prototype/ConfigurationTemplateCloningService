@@ -1,0 +1,122 @@
+Question 2 (Hard)
+Configuration Template Cloning Service
+
+Pattern: Prototype
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Imagine you're building an internal deployment platform similar to Kubernetes.
+
+Every new microservice starts from an existing deployment template.
+
+Creating configuration from scratch is expensive.
+Instead, clone an existing template.
+Deployment Configuration contains
+
+Basic Info
+
+serviceName
+environment
+region
+namespace
+
+Database Configuration
+
+host
+port
+username
+password
+poolSize
+
+Cache Configuration
+
+Redis Host
+TTL
+Max Connections
+
+Security
+JWT Config
+TLS Config
+Firewall Rules
+Secrets
+
+Infrastructure
+CPU
+Memory
+Storage
+Replica Count
+Auto Scaling
+
+Monitoring
+Alert Rules
+Metrics
+Logging Config
+
+Collections
+
+List<EnvironmentVariable>
+List<Volumes>
+List<SideCars>
+List<SecurityGroups>
+
+Existing Templates
+
+Spring Boot Service
+Node Service
+Python Service
+Go Service
+
+Whenever a team creates a service
+
+Payment Service they should simply clone Spring Boot Template
+
+modify
+
+serviceName
+database
+memory
+replicas
+and deploy.
+
+Requirements
+
+Entire object graph must be deep copied.
+Secrets must never be shared.
+Lists must never be shared.
+Nested objects must never be shared.
+Clone operation should be significantly cheaper than rebuilding everything.
+
+Operations
+clone()
+updateDatabase()
+updateReplicaCount()
+addEnvironmentVariable()
+addSideCar()
+deploy()
+
+Folder Structure
+
+DeploymentConfiguration.java
+DatabaseConfig.java
+CacheConfig.java
+SecurityConfig.java
+MonitoringConfig.java
+InfrastructureConfig.java
+EnvironmentVariable.java
+Volume.java
+SideCar.java
+SecurityGroup.java
+TemplateRegistry.java
+Main.java
+
+
+Interview Follow-ups
+
+Why not use Builder here?
+Prototype vs Builder?
+How would you implement deep cloning?
+What if some fields should be shared (e.g., immutable configs)?
+How would you clone very large objects efficiently?
+How would you prevent cloning sensitive resources like live database connections?

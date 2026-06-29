@@ -1,0 +1,89 @@
+Question 2 (Hard)
+Restaurant Menu Management System
+
+Pattern: Composite
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+You are building a digital menu system for a restaurant chain.
+
+Menus are hierarchical.
+
+Example
+
+Restaurant Menu
+
+├── Breakfast
+│      ├── South Indian
+│      │        ├── Idli
+│      │        ├── Dosa
+│      │        └── Vada
+│
+│      └── Continental
+│              ├── Pancake
+│              └── Sandwich
+│
+├── Lunch
+│      ├── Veg
+│      ├── Non-Veg
+│      └── Chinese
+│
+└── Desserts
+       ├── Ice Cream
+       └── Cakes
+Component
+
+Every menu node should support
+display()
+getPrice()
+search(String name)
+isAvailable()
+Leaf
+MenuItem
+Contains
+
+name
+price
+available
+calories
+preparationTime
+Composite
+MenuCategory
+Contains
+categoryName
+List<MenuComponent>
+
+Requirements
+
+Support
+add()
+remove()
+display()
+totalPrice()
+search()
+countItems()
+markUnavailable()
+
+Example
+
+breakfast.totalPrice();
+returns
+Sum of all breakfast item prices
+Searching
+restaurantMenu.search("Dosa");
+should recursively search the complete hierarchy.
+
+Folder Structure
+
+MenuComponent.java
+MenuItem.java
+MenuCategory.java
+Main.java
+
+Interview Follow-ups
+How would you print the menu with indentation?
+How would you cache total prices?
+How would you support menu localization?
+What happens if an item belongs to two categories?
+How would you prevent infinite recursion?

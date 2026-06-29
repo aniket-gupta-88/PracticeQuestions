@@ -1,0 +1,36 @@
+Interview Follow-ups
+1. Why is Factory Method insufficient here?
+The Factory Method handles creation logic for only a single type of abstract object (e.g., a method that builds a Button). However, our interface requires an entire coordinated family of matching products (Button, Checkbox, TextBox). Factory Method cannot prevent cross-contamination or enforce constraints across multiple different product types simultaneously.
+
+2. What problem does Abstract Factory solve?
+It prevents the dangerous mixing of incompatible product variants (e.g., trying to place a WindowsButton next to a MacCheckbox). It explicitly guarantees that all items produced by a given factory are 100% compatible and match the same theme or system constraints.
+
+3. What happens when a new component (e.g., Slider) is added?
+This is a well-known downside of the Abstract Factory pattern. If you introduce a new abstract product category like Slider:
+
+You must update the root UIFactory interface (Slider createSlider();).
+
+Every single concrete factory class (WindowsFactory, MacFactory, LinuxFactory) must be modified to implement the new method. This can lead to significant maintenance overhead in large systems.
+
+4. What happens when a new platform (e.g., Android) is added?
+This is where Abstract Factory shines. To add Android:
+
+Create the concrete product variants: AndroidButton, AndroidCheckbox, and AndroidTextBox.
+
+Create a new concrete factory: AndroidFactory implementing UIFactory.
+
+Add the target string route into the UIFactoryProvider.
+
+Crucially, none of the existing desktop code files (Windows/Mac/Linux) are touched, satisfying the Open/Closed Principle.
+
+5. Which is easier to extend: adding a platform or adding a component? Why?
+Adding a platform is much easier. The Abstract Factory pattern follows a design principle known as Matrix Asymmetry:
+
+Platforms are open for extension: Adding a new factory family is completely additive and does not break existing code.
+
+Components are closed to extension: Adding a new component type forces changes to the root interface, which breaks backwards compatibility and breaks compilation across all existing factories.
+
+6. How is this pattern used in frameworks like Java Swing or JavaFX?
+In Java Swing, look-and-feel customizations are managed via the abstract UIDefaults systems and underlying peer managers. When you switch themes (e.g., from Metal to Nimbus or Windows Native), a central factory swap changes how widgets like JButton render their borders, fonts, and mouse hover interactions.
+
+In JavaFX, while layouts are styled using CSS skin wrappers, the low-level rendering pipelines swap out their backend graphics component factories (e.g., initializing Direct3D on Windows vs. OpenGL/Metal on macOS) underneath the hood.

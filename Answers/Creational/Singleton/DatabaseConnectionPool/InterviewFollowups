@@ -1,0 +1,17 @@
+Interview Follow-ups
+
+1. How will you make Singleton lazy?
+By using the Bill Pugh Singleton Implementation (as shown above). The nested static class Holder is not loaded into memory until ConnectionPool.getInstance() is explicitly called. This achieves lazy initialization without needing complex synchronized blocks.
+
+2. How will you prevent two threads creating two pools?
+The Java Virtual Machine (JVM) guarantees that class loading is entirely thread-safe. Because the static instance inside Holder is initialized during class loading, the JVM inherently ensures that no two threads can execute the instantiation simultaneously.
+
+3. Why not use static methods?
+While static methods can mimic a singleton, they come with heavy downsides:
+
+No State Flexibility: It makes polymorphism and implementing interfaces impossible.
+Testing Nightmare: You cannot easily mock static methods during unit testing.
+Initialization Control: Static classes initialize as soon as the class is touched anywhere; Singletons allow deliberate, object-oriented lifecycle management.
+
+4. Why not create a pool every time?
+Creating database connections is incredibly expensive. It requires TCP handshakes, authentication, and backend resource allocation on the Database Server. If you spun up a pool (or a connection) for every request, your application would choke on high latency, and your database would rapidly crash from running out of available sockets.

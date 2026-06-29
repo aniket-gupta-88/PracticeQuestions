@@ -1,0 +1,136 @@
+Question 2 (Hard)
+E-Commerce Checkout System
+
+Pattern: Facade
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building an e-commerce platform similar to Amazon.
+
+When the customer clicks
+Place Order
+many backend services participate.
+
+Services
+
+Cart Service
+Inventory Service
+Pricing Service
+Coupon Service
+Payment Service
+Order Service
+Shipping Service
+Notification Service
+Loyalty Service
+Invoice Service
+
+Each service exposes different APIs.
+
+Example
+
+Inventory
+checkStock()
+reserveStock()
+releaseStock()
+
+Payment
+authorize()
+capture()
+refund()
+
+Shipping
+createShipment()
+cancelShipment()
+
+Order
+createOrder()
+cancelOrder()
+
+Notification
+sendEmail()
+sendSMS()
+
+Requirements
+Client should simply call
+CheckoutFacade facade = new CheckoutFacade();
+OrderResponse response = facade.placeOrder(request);
+
+Checkout Flow
+
+Validate Cart
+↓
+Calculate Price
+↓
+Apply Coupon
+↓
+Check Inventory
+↓
+Reserve Inventory
+↓
+Authorize Payment
+↓
+Create Order
+↓
+Create Shipment
+↓
+Generate Invoice
+↓
+Update Loyalty Points
+↓
+Send Email
+
+Failure Handling
+
+If
+Inventory
+fails
+Stop checkout.
+
+If
+Payment
+fails
+Release Inventory.
+
+If
+Shipment
+
+fails
+Cancel Order
+Refund Payment
+Release Inventory
+
+If
+Invoice
+fails
+
+Order remains successful
+Log failure
+Retry later
+
+Folder Structure
+
+CartService.java
+InventoryService.java
+PricingService.java
+CouponService.java
+PaymentService.java
+OrderService.java
+ShippingService.java
+NotificationService.java
+InvoiceService.java
+LoyaltyService.java
+CheckoutFacade.java
+OrderRequest.java
+OrderResponse.java
+Main.java
+
+Interview Follow-ups
+
+Where should transaction boundaries be?
+Which failures require rollback?
+Which services can be asynchronous?
+Would you use synchronous REST calls or events?
+How would this evolve into a microservices architecture?
+How does this differ from an Orchestrator in a Saga pattern?

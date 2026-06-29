@@ -1,0 +1,35 @@
+Interview Follow-ups
+1. Why not use if-else everywhere?
+Using inline conditional structures introduces rigid coupling. If your processing loop relies on an explicit stack of if (provider.equals("STRIPE")), adding or removing providers forces modifications to existing, tested operational pathways. This introduces structural risks and directly breaks the Open/Closed Principle.
+
+2. Difference between Factory Method and Simple Factory?
+Simple Factory: Uses a single concrete class containing a centralized conditional method (like a switch statement) to instantiate objects. It acts as an abstraction wrapper but becomes a maintenance bottleneck as the system grows.
+
+Factory Method Pattern: Relies on object-oriented inheritance or polymorphism. It defines an abstract creator method, leaving it up to specialized subclasses or runtime registries to determine the concrete object variant to initialize.
+
+3. How would Spring solve this?
+Spring handles this using Dependency Injection (DI) and Bean Inversion of Control. It naturally maps integrations using bean name resolution lookup mappings:
+
+Java
+@Component("STRIPE")
+public class StripePayment implements Payment { ... }
+
+@Service
+public class PaymentService {
+    @Autowired
+    private Map<String, Payment> paymentRegistry; // Automatically gathers all Payment beans into a key-value map
+
+    public void process(String provider, double amount) {
+        paymentRegistry.get(provider).pay(amount);
+    }
+}
+
+4. How to avoid modifying factory every time a new payment provider is added?
+As shown in our implementation, you can decouple the creation logic by using an internal dynamic mapping registration registry (Map<String, Supplier<Payment>>). The factory itself remains completely unchanged; new payment strategies register themselves into the map at startup or via classpath reflection scans.
+
+5. How would you register factories dynamically?
+In enterprise applications, this is done via runtime classpath discovery mechanisms:
+
+Reflection-based Scanning: Leveraging tools like Reflections to discover classes decorated with custom framework markers (e.g., @PaymentGateway(name="STRIPE")) at application startup and register them automatically.
+
+Service Loader Pattern: Utilizing Java's native java.util.ServiceLoader API mechanism, where new provider JAR modules register their availability through a metadata text reference file located inside META-INF/services/.

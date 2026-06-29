@@ -1,0 +1,20 @@
+1. Why Builder over Constructor?
+When handling multiple optional parameters, constructors suffer from Telescoping Constructor Syndrome, making parameters hard to track (e.g., passing 4 consecutive null or boolean parameters leads to position mixing errors). The Builder pattern makes object configuration self-documenting and readable.
+
+2. Why not setters?
+Setters introduce mutability. If an object has setter methods, its state can be altered at any point post-creation. In high-concurrency systems, an order object could be modified by a background thread while being read by another, causing race conditions and inconsistent states.
+
+3. How to make immutable?
+Declare the main class as final so it cannot be subclassed or overridden.
+
+Set all internal instance fields to private final.
+
+Omit setter methods completely.
+
+Crucial step: Perform a defensive copy of mutable objects like lists (List.copyOf()). Simply setting this.items = builder.items leaves the list vulnerable to external manipulation if someone holds a reference to the builder's list.
+
+4. Can a Builder be reused?
+Generally, a single builder instance should not be reused to create multiple distinct objects unless its internal state is manually cleared. If you try to call build() multiple times on the same builder without resetting it, changes intended for the second object will leak into or combine with data from the first run.
+
+5. Thread safety?
+The final produced FoodOrder object is inherently 100% thread-safe because it is immutable. Multiple threads can read it simultaneously without any locking. However, the FoodOrderBuilder class itself is not thread-safe. Building an order should always happen locally within a single execution thread.

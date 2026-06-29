@@ -1,0 +1,22 @@
+1. Why Composite instead of pure standard inheritance?
+If you rely on simple inheritance where Department extends Employee, you violate the Liskov Substitution Principle (LSP) because a department cannot act like an individual employee (e.g., a department doesn't have a personal designation or single salary). The Composite pattern splits them cleanly: they inherit from a shared component definition layer, allowing you to treat primitives and collections uniformly without mixing their underlying structural responsibilities.
+
+2. How do you prevent cycles?
+If a department accidentally adds its own parent container as a sub-department, it creates an infinite cycle that will crash the system with a StackOverflowError during traversals. To prevent this, implement a safety validation check inside add() method:
+
+Traverse upwards from the target parent to the root of the tree to ensure the child being added is not an ancestor of that parent.
+Maintain a flat Set<OrganizationComponent> tracking all active references globally to verify uniqueness before completing the link modification step.
+
+3. What is the time complexity of salary calculation?
+
+The time complexity is $O(N)$, where $N$ represents the total number of components (both sub-departments and individual employees) beneath the target node. Because the algorithm performs a standard depth-first search tree traversal, it must visit every node exactly once to collect and aggregate the totals.
+
+4. Should leaf classes support add() and remove()?
+This represents a trade-off between Uniformity and Type Safety:
+
+Uniformity Approach: Define add() and remove() directly in the root OrganizationComponent interface. Leaf nodes implement them by throwing an UnsupportedOperationException. This makes client code very clean because you never have to typecast nodes.
+Safety Approach (Chosen above): Declare structural management operations exclusively within the Department composite class. This prevents clients from accidentally calling .add() on an employee object at compile time, eliminating runtime exceptions.
+
+5. How would you search efficiently?
+
+While recursive tree traversal takes $O(N)$ time, you can optimize searches for large enterprise systems by pairing the tree layout with a flat, centralized index map (Map<String, Employee>) managed by a global registry service. This allows you to look up employee objects in $O(1)$ constant time for data edits, while still preserving the hierarchical Composite tree structure for layout and budgeting calculations.

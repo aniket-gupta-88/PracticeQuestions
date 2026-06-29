@@ -1,0 +1,20 @@
+Interview Follow-ups
+1. Why is this a Facade and not a Mediator?
+Facade: Operates as a one-way, structural simplification layer. Subsystem services (like FlightService) are completely unaware that the Facade exists and do not communicate back through it.
+
+Mediator: Solves a multi-directional coordination problem. It acts as a central hub where peer objects talk to each other through the mediator, abstracting complex, bidirectional communication relationships between equal peers.
+
+2. Should the Facade contain core business logic?
+No. A Facade should act strictly as an orchestrator or router. It is responsible for sequencing calls, structural translations, and managing error routes. It should not contain foundational domain rules (like calculating tax yields or evaluating customer point discounts), which must remain isolated within their respective subsystem services.
+
+3. Where should rollback logic live?
+In simple monolithic systems, it can reside inside the facade helper routines using try-catch blocks (as shown above). However, in high-scale distributed microservices, this responsibility should be decoupled from the code completely and moved to an explicit Orchestrator Engine running state machine configurations (such as Camunda, Temporal, or AWS Step Functions).
+
+4. How would you make booking asynchronous?
+You modify the facade to accept requests, generate an immediate tracking correlation token, append the transaction event message payload into a broker queue (like RabbitMQ or Apache Kafka), and return an instant HTTP 202 Accepted response. Background worker consumers pull from the queue to process individual service checkpoints asynchronously.
+
+5. How would you implement Saga on top of this?
+You transition from simple local exceptions to the Saga Orchestrator Pattern:
+
+The Facade writes a durable state transition log entry before executing each step (e.g., FLIGHT_PENDING, FLIGHT_SUCCESS).
+If a step fails, the Orchestrator reads the state log in reverse order, firing explicit asynchronous compensation messages (CancelFlightEvent) to the message broker. Each microservice processes its compensation event and reports back until the system reaches eventual consistency.

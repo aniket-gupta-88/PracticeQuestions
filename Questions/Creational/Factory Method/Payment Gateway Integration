@@ -1,0 +1,78 @@
+Question 1 (Medium-Hard)
+Payment Gateway Integration (Factory Method)
+
+Pattern: Factory Method
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building a payment service for an e-commerce application.
+
+The application supports multiple payment providers.
+
+Currently supported:
+
+Stripe
+Razorpay
+PayPal
+
+Future providers:
+
+PhonePe
+Google Pay
+Amazon Pay
+Requirements
+
+Every payment gateway must support
+
+authorize()
+pay(double amount)
+refund(String transactionId)
+checkStatus(String transactionId)
+
+The application receives
+
+PAYMENT_PROVIDER
+Amount
+Currency
+Based on provider, create the appropriate payment object.
+
+Client code must never instantiate
+
+new StripePayment()
+new RazorpayPayment()
+
+Instead it should simply call
+
+Payment payment = PaymentFactory.create("STRIPE");
+Validation
+Unsupported provider → Exception
+Amount must be positive
+
+Future Requirement
+
+Adding
+PhonePe
+should require
+creating one new class
+one factory modification
+without touching existing payment implementations.
+
+Folder Structure
+
+Payment.java
+StripePayment.java
+RazorpayPayment.java
+PaypalPayment.java
+PaymentFactory.java
+Main.java
+Payment.java
+
+Interview Follow-ups
+
+Why not use if-else everywhere?
+Difference between Factory Method and Simple Factory?
+How would Spring solve this?
+How to avoid modifying factory every time a new payment provider is added?
+How would you register factories dynamically?

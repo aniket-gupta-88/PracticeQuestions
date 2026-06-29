@@ -1,0 +1,104 @@
+Question 2 (Hard)
+HTTP Client Middleware Pipeline
+
+Pattern: Decorator
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building a reusable HTTP client SDK similar to what backend services use to communicate with external APIs.
+
+Base client:
+
+HttpClient
+supports
+HttpResponse execute(HttpRequest request);
+
+Business wants optional middleware that can be enabled per client.
+
+Available middleware
+Logging
+Retry
+Authentication
+Circuit Breaker
+Rate Limiting
+Caching
+Compression
+Metrics
+Tracing
+
+Request Validation
+
+Example client
+
+HttpClient client =
+        new RetryDecorator(
+            new LoggingDecorator(
+                new AuthenticationDecorator(
+                    new DefaultHttpClient()
+                )
+            ));
+
+Calling
+client.execute(request);
+should automatically
+
+Validate Request
+Add Authentication Header
+Log Request
+Retry on Failure
+Record Metrics
+depending on chosen decorators.
+
+Requirements
+
+Support any combination.
+
+For example
+
+Logging + Retry
+Retry + Metrics
+Retry + Authentication
+Authentication + Logging + Tracing
+Caching + Logging
+Circuit Breaker + Retry + Metrics
+without creating subclasses.
+
+Constraints
+
+Every decorator should perform exactly one responsibility.
+Preserve execution order.
+Retry should invoke wrapped client multiple times.
+Cache decorator should avoid hitting wrapped client.
+Authentication decorator adds headers.
+Metrics decorator measures execution time.
+Logging decorator logs request and response.
+Circuit Breaker decorator blocks calls when open.
+
+Folder Structure
+
+HttpClient.java
+HttpRequest.java
+HttpResponse.java
+DefaultHttpClient.java
+HttpClientDecorator.java
+LoggingDecorator.java
+RetryDecorator.java
+AuthenticationDecorator.java
+MetricsDecorator.java
+CacheDecorator.java
+CompressionDecorator.java
+CircuitBreakerDecorator.java
+TracingDecorator.java
+ValidationDecorator.java
+Main.java
+
+Interview Follow-ups
+
+How do you decide the decorator order?
+Should Retry wrap Logging or vice versa?
+How would you make decorators configurable from a properties file?
+How would Spring's ClientHttpRequestInterceptor or Servlet filters compare to this design?
+Which decorators can short-circuit the chain (e.g., Cache, Circuit Breaker)?
+How would you unit test each decorator independently?

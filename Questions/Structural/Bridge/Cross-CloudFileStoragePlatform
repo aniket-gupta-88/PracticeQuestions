@@ -1,0 +1,106 @@
+Question 2 (Hard)
+Cross-Cloud File Storage Platform
+
+Pattern: Bridge
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building a cloud storage SDK similar to Dropbox or a multi-cloud backup tool.
+
+The application supports different file operations and multiple cloud providers.
+
+Both dimensions should evolve independently.
+
+File Operations (Abstraction)
+
+Upload
+Download
+Delete
+Copy
+Move
+Cloud Providers (Implementation)
+Amazon S3
+Google Cloud Storage
+Azure Blob Storage
+MinIO
+Local File System
+
+Example
+FileOperation operation = new UploadOperation(new S3Storage());
+
+operation.execute(file);
+
+Another combination
+
+FileOperation operation = new DownloadOperation(new AzureStorage());
+
+operation.execute(file);
+
+Requirements
+
+Support every combination.
+Avoid classes like
+S3Uploader
+AzureUploader
+GoogleDownloader
+MinIOUploader
+LocalFileDownloader
+Operations
+
+Cloud Storage should expose
+
+connect()
+upload()
+download()
+delete()
+copy()
+move()
+
+Business Logic
+
+UploadOperation should
+Validate File
+↓
+Generate Metadata
+↓
+Call Cloud Provider
+↓
+
+Store Audit Log
+Cloud-specific upload logic should remain inside the provider implementation.
+
+Future Requirement
+
+Add
+Oracle Cloud
+IBM Cloud
+or
+ArchiveOperation
+SyncOperation
+without modifying existing code.
+
+Folder Structure
+
+FileOperation.java
+UploadOperation.java
+DownloadOperation.java
+DeleteOperation.java
+CopyOperation.java
+MoveOperation.java
+CloudStorage.java
+S3Storage.java
+AzureStorage.java
+GoogleStorage.java
+MinIOStorage.java
+LocalStorage.java
+Main.java
+
+Interview Follow-ups
+
+Why is this Bridge and not Abstract Factory?
+Where should retry logic live?
+How would you inject the correct cloud provider?
+How would you support provider-specific features without breaking the abstraction?
+How does this resemble the JDBC API or cloud SDK abstractions?

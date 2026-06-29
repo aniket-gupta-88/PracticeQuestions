@@ -1,0 +1,82 @@
+Question 2 (Hard)
+Legacy Banking System Integration
+
+Pattern: Adapter
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+A bank is modernizing its infrastructure.
+The new banking platform communicates using REST-like service objects.
+The old Core Banking System (CBS) is a 20-year-old application that exposes completely different methods.
+
+New Banking Interface
+public interface BankingService {
+
+    AccountDetails getAccount(String accountNumber);
+
+    TransactionResult transfer(
+            String from,
+            String to,
+            double amount);
+
+    Balance getBalance(String accountNumber);
+
+}
+Legacy Core Banking API
+class CoreBankingSystem {
+
+    AccountRecord fetchAccount(long accNo);
+
+    int moveMoney(long src,
+                  long dest,
+                  BigDecimal amount);
+
+    double availableBalance(long accNo);
+
+}
+
+Status Codes
+
+0 -> SUCCESS
+1 -> INSUFFICIENT_BALANCE
+2 -> ACCOUNT_BLOCKED
+3 -> UNKNOWN_ERROR
+
+Requirements
+
+Don't modify CoreBankingSystem.
+Implement BankingService using Adapter.
+Convert
+String → long
+double → BigDecimal
+AccountRecord → AccountDetails
+integer status → TransactionResult
+Handle invalid account numbers.
+Handle Core Banking exceptions.
+
+Client Code
+BankingService service = new CoreBankingAdapter(new CoreBankingSystem());
+
+service.transfer(...);
+service.getBalance(...);
+
+Folder Structure
+
+BankingService.java
+AccountDetails.java
+TransactionResult.java
+Balance.java
+CoreBankingSystem.java
+AccountRecord.java
+CoreBankingAdapter.java
+Main.java
+
+Interview Follow-ups
+
+What if the legacy system starts returning XML instead of Java objects?
+What if another bank's API needs to be integrated?
+Should the Adapter cache responses?
+How would you make the Adapter resilient to network failures?
+How would you unit test the Adapter without depending on the legacy system?

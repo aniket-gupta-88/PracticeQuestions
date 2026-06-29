@@ -1,0 +1,52 @@
+Question 2 (Hard)
+Distributed Configuration Service
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Imagine your backend consists of
+
+User Service
+Order Service
+Payment Service
+Inventory Service
+Notification Service
+
+Every service needs configuration values like
+
+DB_URL
+JWT_SECRET
+MAX_THREADS
+CACHE_SIZE
+PAYMENT_TIMEOUT
+LOG_LEVEL
+
+Requirements
+
+Configuration file loads only once.
+Entire application shares same configuration object.
+Config can be updated at runtime.
+Multiple readers simultaneously.
+Writer should update atomically.
+Thread-safe.
+
+Operations
+
+get(String key)
+put(String key, String value)
+reload()
+printAll()
+
+Interview Expectations
+
+Need to use
+
+Singleton
+Read Write Lock
+HashMap
+Lazy Initialization
+
+Follow-up
+
+How will you notify all services after reload?

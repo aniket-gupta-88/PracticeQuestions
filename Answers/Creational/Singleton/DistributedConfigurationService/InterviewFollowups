@@ -1,0 +1,23 @@
+Interview Follow-up: How will you notify all services after a reload?
+In a true distributed microservice mesh, updating the internal memory of one node is not enough; the change must propagate across all downstream services. Here are the three industry-standard strategies to achieve this, ranging from simplest to most scalable:
+
+1. Distributed Pub/Sub Event Bus (Recommended Strategy)
+Instead of forcing direct connections, you decouple the systems using a central broker like Apache Kafka or RabbitMQ.
+
+Mechanism: When reload() finishes successfully, the Configuration Service broadcasts a lightweight message ("CONFIG_CHANGED_EVENT") to a dedicated topic.
+
+Consumption: Every instance of the User, Order, and Payment services subscribes to this topic. Upon receiving the message, they trigger an internal local clear/reload sequence to match the fresh dataset.
+
+2. Spring Cloud Bus / Webhook Broadcasters
+If using enterprise frameworks like Spring Cloud Config:
+
+Mechanism: The Configuration server exposes a secure management endpoint (e.g., /actuator/bus-refresh).
+
+Consumption: When configurations shift, an administrative action triggers this endpoint. The service pushes a structural refresh notification via a lightweight messaging framework, instructing individual services to invalidate their local cache scopes dynamically.
+
+3. Long Polling Architecture
+If building a pull-based network architecture resembling foundational setups like HashiCorp Consul or HTTP-based sync models:
+
+Mechanism: Downstream nodes make an HTTP request to the configuration server that remains open until data changes or a timeout occurs.
+
+Consumption: The moment a write or reload() updates the configuration version, the server responds to all pending long-poll connections, allowing client nodes to process updates near-instantaneously.

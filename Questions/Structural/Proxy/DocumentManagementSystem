@@ -1,0 +1,70 @@
+Question 1 (Medium-Hard)
+Document Management System (Security + Lazy Loading Proxy)
+
+Pattern: Proxy
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building a document management system for a company.
+
+Documents can be extremely large (100MB–2GB), so they should not be loaded until actually needed.
+
+Additionally, only authorized users should be able to access confidential documents.
+
+Interface
+public interface Document {
+    void open();
+    void download();
+    String getMetadata();
+}
+
+Real Object
+LargeDocument
+
+Loading a document involves
+
+Read File
+Decrypt Content
+Parse Metadata
+Load into Memory
+This is expensive.
+
+Requirements
+
+Implement -> DocumentProxy
+
+Responsibilities
+
+Verify user permissions.
+Lazily create LargeDocument only when open() or download() is called.
+Cache the loaded document for future requests.
+Throw an exception for unauthorized users.
+getMetadata() should work without loading the full document.
+Example
+Document document =
+        new DocumentProxy(
+                "salary.pdf",
+                currentUser);
+
+document.getMetadata(); // No document loading
+document.open(); // Loads file once
+document.open(); // Uses cached object
+
+Folder Structure
+
+Document.java
+LargeDocument.java
+DocumentProxy.java
+User.java
+Metadata.java
+Main.java
+
+Interview Follow-ups
+
+Why Proxy instead of Decorator?
+Why lazy loading?
+Should multiple users share the same loaded document?
+How would you evict cached documents?
+How would you make the proxy thread-safe?

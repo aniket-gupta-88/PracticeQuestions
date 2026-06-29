@@ -1,0 +1,31 @@
+Question 1 (Medium-Hard)
+Database Connection Pool Manager
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a Database Connection Pool.
+
+Requirements
+
+Entire application should have only one connection pool.
+Pool size is fixed (say 5 connections).
+Multiple threads may request connections.
+If no connection is available, request waits.
+Returned connections become available again.
+Pool should expose
+
+Constraints
+
+Thread-safe
+Singleton
+Prevent creation using reflection if possible
+Prevent cloning
+Prevent serialization issues
+
+Interview Follow-ups
+How will you make Singleton lazy?
+How will you prevent two threads creating two pools?
+Why not use static methods?
+Why not create pool every time?

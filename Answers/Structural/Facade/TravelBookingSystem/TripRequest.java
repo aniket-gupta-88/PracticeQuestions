@@ -1,0 +1,1 @@
+public record TripRequest (String customerName, String flightInfo, String hotelInfo, String cabInfo, double totalCost) {}

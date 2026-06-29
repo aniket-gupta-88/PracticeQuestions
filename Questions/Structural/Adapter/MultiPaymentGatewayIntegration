@@ -1,0 +1,84 @@
+Question 1 (Medium-Hard)
+Multi Payment Gateway Integration
+
+Pattern: Adapter
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building an e-commerce platform.
+
+Your application expects every payment provider to implement the following interface:
+
+public interface PaymentGateway {
+    PaymentResponse pay(PaymentRequest request);
+    RefundResponse refund(String transactionId);
+    PaymentStatus checkStatus(String transactionId);
+}
+
+Currently your system supports
+
+Stripe
+Razorpay
+
+Both already implement the above interface.
+
+Now business wants to integrate a third-party payment provider.
+
+Their SDK looks like this
+
+class LegacyBankSDK {
+
+    String makePayment(double amount,
+                       String cardNo,
+                       String cvv,
+                       String expiry);
+
+    boolean reverseTransaction(String txnId);
+
+    int getTransactionStatus(String txnId);
+
+}
+
+You cannot modify this SDK.
+
+Requirements
+
+Your application should continue working like this
+
+PaymentGateway gateway = new LegacyBankAdapter(...);
+
+gateway.pay(...);
+gateway.refund(...);
+gateway.checkStatus(...);
+
+without changing existing client code.
+
+Constraints
+
+Adapter converts request formats.
+Adapter converts response formats.
+Handle SDK exceptions.
+Convert integer status codes into enums.
+Keep third-party SDK hidden from business code.
+
+Folder Structure
+
+PaymentGateway.java
+PaymentRequest.java
+PaymentResponse.java
+PaymentStatus.java
+StripeGateway.java
+RazorpayGateway.java
+LegacyBankSDK.java
+LegacyBankAdapter.java
+Main.java
+
+Interview Follow-ups
+
+Why Adapter over Facade?
+Where should request conversion happen?
+How would you log third-party failures?
+Can multiple adapters coexist?
+How would Spring inject the correct adapter?

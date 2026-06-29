@@ -1,0 +1,88 @@
+Question 1 (Medium)
+Game Character Cloning System
+
+Pattern: Prototype
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building an RPG game.
+
+Players can choose predefined character templates.
+
+Instead of creating a character from scratch every time, clone an existing template.
+
+Character contains
+Basic Information
+characterId
+name
+level
+health
+mana
+attack
+defense
+Inventory
+List<Weapon>
+
+List<Armor>
+
+List<Skill>
+
+Appearance
+
+Hair Color
+Skin Color
+Outfit
+Pet
+
+Requirements
+
+Game loads templates
+Warrior
+Mage
+Archer
+
+only once.
+
+Whenever player selects
+
+Create Warrior
+the game should return warriorTemplate.clone() instead of new Warrior(...)
+
+Player should then customize
+
+Name
+Hair Color
+Pet
+Weapon
+
+without affecting the original template.
+
+Requirements
+
+Implement deep cloning.
+Inventory must not be shared.
+Skills must not be shared.
+Weapons must not be shared.
+Appearance objects must not be shared.
+Changing cloned character should never modify template.
+
+Folder Structure
+
+Character.java
+Weapon.java
+Armor.java
+Skill.java
+Appearance.java
+CharacterRegistry.java
+Main.java
+Character.java
+
+Interview Follow-ups
+
+Difference between shallow copy and deep copy?
+Why clone instead of constructor?
+What happens if Inventory isn't deep copied?
+How would you cache templates?
+Can Prototype and Factory be used together?

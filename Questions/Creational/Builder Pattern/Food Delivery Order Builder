@@ -1,0 +1,77 @@
+Question 1 (Medium-Hard)
+Food Delivery Order Builder
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a Food Ordering System where customers can create complex orders.
+
+Each order contains:
+
+Mandatory Fields
+
+orderId
+customerName
+restaurantName
+deliveryAddress
+
+Optional Fields
+
+couponCode
+giftWrap
+specialInstructions
+deliveryTime
+tipAmount
+contactlessDelivery
+priorityDelivery
+
+Extra Items
+List<Item>
+
+Each Item contains
+
+itemName
+quantity
+price
+customizations
+
+Requirements
+Order object must be immutable.
+Builder should validate:
+customerName cannot be empty.
+    At least one item.
+    Total price > 0.
+    Tip cannot be negative.
+Builder should calculate total bill automatically.
+Once built, order cannot be modified.
+
+Methods
+
+builder()
+addItem()
+coupon()
+tip()
+giftWrap()
+priorityDelivery()
+contactlessDelivery()
+deliveryTime()
+build()
+
+Example
+FoodOrder order = FoodOrder.builder()
+        .customer("Aniket")
+        .restaurant("Dominos")
+        .address("Mumbai")
+        .addItem(...)
+        .coupon("SAVE50")
+        .tip(40)
+        .priorityDelivery(true)
+        .build();
+
+Interview Follow-ups
+Why Builder over Constructor?
+Why not setters?
+How to make immutable?
+Can Builder be reused?
+Thread safety?

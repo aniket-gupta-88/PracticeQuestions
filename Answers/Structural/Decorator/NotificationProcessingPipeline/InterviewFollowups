@@ -1,0 +1,17 @@
+Interview Follow-ups
+1. Why Decorator instead of inheritance?
+Inheritance configures object behaviors statically at compile time, which forces you to create separate classes for every possible combination of features. The Decorator pattern configures behaviors dynamically at runtime via object composition. Instead of managing dozens of combination classes, you only maintain standalone wrapper classes that can be combined on the fly.
+
+2. What determines the execution order?
+The execution order is determined entirely by how the decorator objects are nested during instantiation. The outermost decorator executes first, performs its logic, and then calls super.send(), passing control down to the next inner decorator layer until it reaches the base component.
+
+3. How would Spring AOP solve a similar problem?
+Spring AOP (Aspect-Oriented Programming) extracts these cross-cutting concerns using interceptors known as Aspects. Instead of manually wrapping objects in your code, you mark methods with custom annotations (e.g., @Loggable, @Encrypted). At runtime, Spring uses a proxy framework to automatically wrap your bean in an advice execution chain, keeping clean separation of concerns without requiring structural boilerplate.
+
+4. Can decorators be removed at runtime?
+Yes, but it is not natively supported by standard recursive references. To remove a decorator at runtime, you must design the base decorator abstract class with helper methods to unwrap or modify the inner reference links (resembling a singly linked list node deletion), or manage the execution stack using an ordered collection like an explicit List<NotificationDecorator>.
+
+5. Difference between Decorator and Proxy?
+Decorator: Focused on adding features dynamically. The client code actively creates both the core component and the wrappers, intentionally stacking them to customize behavior.
+
+Proxy: Focused on controlling access to an underlying object (handling concerns like lazy initialization, access security, or caching). The proxy typically manages the lifecycle of the real object internally, hiding it from the client entirely.

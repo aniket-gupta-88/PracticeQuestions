@@ -1,0 +1,37 @@
+Interview Follow-ups
+1. Why Proxy instead of Decorator?
+Intent is different: While both patterns share the same interface wrapper composition architecture, their goals are distinct.
+
+Proxy: Focuses on access control and structural lifecycle management. It decides when and if an underlying object is instantiated or reached.
+
+Decorator: Focuses on adding behaviors dynamically. It assumes the core object already exists, wrapping it to add new features (like logging or encryption) without changing the core implementation.
+
+2. Why lazy loading?
+Lazy loading preserves critical server resources. If a folder directory query returns 1,000 files, initializing each file eagerly would load gigabytes of data into RAM, crashing the server. Delaying the heavy disk reads and decryption routines until a user clicks "Open" ensures the system scales efficiently under load.
+
+3. Should multiple users share the same loaded document?
+Generally, no. If multiple users share a single, mutable document instance in memory, it introduces multi-tenant security risks and data leakage concerns. However, if the underlying document is strictly immutable and completely stateless, sharing the same instance across sessions is acceptable and highly memory-efficient.
+
+4. How would you evict cached documents?
+You can replace the direct object reference inside the proxy with a cache eviction strategy:
+
+Time-To-Live (TTL): Automatically purges the cached document if it has not been accessed for a set period (e.g., 15 minutes).
+
+Reference Wrapping: Wrap the LargeDocument reference inside a java.lang.ref.WeakReference or SoftReference. This allows the JVM's Garbage Collector to automatically reclaim the memory allocation if the server experiences low memory conditions.
+
+5. How would you make the proxy thread-safe?
+If multiple threads can trigger operations simultaneously, you must secure the initialization method to prevent a race condition from loading the document twice. You can achieve this using Double-Checked Locking on a dedicated lock object:
+
+Java
+private final Object lock = new Object();
+private volatile LargeDocument realDocument;
+
+private void ensureDocumentLoaded() {
+    if (realDocument == null) {
+        synchronized (lock) {
+            if (realDocument == null) {
+                realDocument = new LargeDocument(fileName);
+            }
+        }
+    }
+}
