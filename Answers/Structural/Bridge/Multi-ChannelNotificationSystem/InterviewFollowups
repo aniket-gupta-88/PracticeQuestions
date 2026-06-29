@@ -1,0 +1,19 @@
+Interview Follow-ups
+1. Why Bridge instead of Strategy?
+While they look similar structurally because both rely on object composition, their architectural intents are completely different:
+
+Strategy: Focuses on a single class choosing an interchangeable algorithm or behavior at runtime (e.g., swapping sorting algorithms). It is a behavioral pattern.
+
+Bridge: Focuses on structural design. It decouples two completely different dimensions (an abstraction hierarchy and an implementation hierarchy) so they can grow independently without causing compile-time class bloat.
+
+2. Why not inheritance?
+Inheritance binds the abstraction and the implementation together permanently at compile time. If you use inheritance, adding a new delivery channel forces you to subclass every single notification type manually. This creates tight coupling and results in an unmanageable class explosion.
+
+3. What happens when a new channel (e.g., Microsoft Teams) is added?
+You only need to write one new concrete implementation class (TeamsChannel implementing NotificationChannel). Once written, it can immediately be paired with all existing notification types (Alert, Critical, OTP) at runtime without touching a single line of your existing code.
+
+4. What happens when a new notification type (e.g., Maintenance) is added?
+You create a single class (MaintenanceNotification extends Notification) that refines the abstraction. This new type can immediately leverage all existing delivery channels (Email, SMS, Slack) without requiring any modifications to those channel classes.
+
+5. Which class owns the business logic?
+The Abstraction hierarchy classes (AlertNotification, CriticalNotification) own the core business logic. They handle domain-level responsibilities like tracking system severity levels, applying priority tags, or formatting message layouts. The implementation classes (EmailChannel, SlackChannel) remain completely stateless and focused purely on infrastructure delivery mechanics.

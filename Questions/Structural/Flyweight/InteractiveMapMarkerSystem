@@ -1,0 +1,87 @@
+Question 2 (Hard)
+Interactive Map Marker System
+
+Pattern: Flyweight
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building a map application similar to Google Maps.
+
+A city may contain millions of map markers.
+
+Example
+
+Restaurants
+Hospitals
+Schools
+ATMs
+Petrol Pumps
+Bus Stops
+Hotels
+
+Each marker contains
+
+Shared (Intrinsic)
+Icon
+Marker Color
+Category
+Display Shape
+Default Animation
+
+Unique (Extrinsic)
+
+Latitude
+Longitude
+Business Name
+Address
+Rating
+Open/Closed
+Distance
+Current Crowd Level
+
+Instead of storing
+Restaurant Icon
+100,000 times,
+
+share one icon object.
+
+Requirements
+
+Implement
+MarkerType (Flyweight)
+MarkerFactory
+MapMarker
+
+Operations
+render()
+move()
+click()
+showDetails()
+hide()
+
+Constraints
+One MarkerType per category.
+MarkerFactory caches MarkerType objects.
+MapMarker stores only unique state.
+MarkerType must be immutable.
+Example
+MarkerType restaurant = factory.getMarkerType("Restaurant");
+
+Every restaurant marker should reuse this instance.
+
+Folder Structure
+MarkerType.java
+MarkerFactory.java
+MapMarker.java
+MapApplication.java
+Main.java
+
+Interview Follow-ups
+
+How many MarkerType objects exist?
+Should icons be loaded lazily?
+How would you make the cache thread-safe?
+What if icons are updated?
+How would you support custom user icons?

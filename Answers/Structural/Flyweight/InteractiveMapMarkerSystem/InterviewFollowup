@@ -1,0 +1,15 @@
+Interview Follow-ups
+1. How many MarkerType objects exist?
+The total number of MarkerType objects corresponds exactly to the number of unique structural categories supported by the application platform (e.g., if you have 7 categories—Restaurants, Hospitals, Schools, ATMs, Petrol Pumps, Bus Stops, and Hotels—there will be exactly 7 MarkerType objects in memory), regardless of whether there are 10,000 or 10,000,000 total coordinates plotted on the map.
+
+2. Should icons be loaded lazily?
+Yes. The image assets or bitmap streams should be loaded lazily when a category is requested for the first time. Loading all high-resolution graphics for every conceivable category during application startup wastes memory and slows down initialization.
+
+3. How would you make the cache thread-safe?
+By managing the factory backing map using an explicit thread-safe concurrent collection wrapper, specifically ConcurrentHashMap. Using its structural method .computeIfAbsent() guarantees atomic execution, preventing race conditions where two background threads might try to initialize a duplicate category flyweight instance simultaneously.
+
+4. What if icons are updated?
+Because Flyweight components are strictly immutable by design, you should not modify an active object directly. Instead, implement a Hot-Swap Registry Update protocol: when an icon asset is updated, instantiate a brand new MarkerType object and update the factory map reference. Existing map marker objects can pick up the fresh layout assets seamlessly during the next frame rendering cycle.
+
+5. How would you support custom user icons?
+Custom icons represent unique context settings rather than global system parameters. If a user uploads a personal icon for a specific spot, that specific asset path shifts from being an intrinsic state to an extrinsic parameter. In this scenario, you either pass the custom icon path directly into the MapMarker container, or dynamically register a single-use flyweight key instance within the MarkerFactory linked to that user ID

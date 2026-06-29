@@ -1,0 +1,87 @@
+Question 1 (Medium-Hard)
+Text Editor Rendering Engine
+
+Pattern: Flyweight
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building a text editor similar to VS Code or Notepad++.
+
+A document may contain millions of characters.
+
+Each character has common formatting properties.
+
+Creating a separate object containing all formatting data for every character wastes memory.
+
+Shared (Intrinsic State)
+Font Family
+Font Size
+Bold
+Italic
+Text Color
+Background Color
+
+Unique (Extrinsic State)
+
+Character
+Row
+Column
+Cursor Position
+Selection Status
+
+Example
+
+Instead of
+
+'A'
+Font=Arial
+Size=14
+Black
+Bold=false
+Italic=false
+
+created one million times,
+
+create
+
+Arial-14-Black-Regular
+
+only once and reuse it.
+
+Requirements
+
+Implement
+CharacterStyle (Flyweight)
+CharacterStyleFactory
+CharacterGlyph
+
+Operations
+render()
+insertCharacter()
+deleteCharacter()
+changeStyle()
+getStyle()
+
+Constraints
+Character styles should be shared.
+Style objects must be immutable.
+Factory should cache styles.
+Creating identical styles twice should return the same object.
+
+Folder Structure
+
+CharacterStyle.java
+CharacterStyleFactory.java
+CharacterGlyph.java
+Document.java
+Main.java
+
+Interview Follow-ups
+
+Which fields are intrinsic?
+Which fields are extrinsic?
+Why must Flyweight be immutable?
+How much memory is saved?
+Should the factory use ConcurrentHashMap?
