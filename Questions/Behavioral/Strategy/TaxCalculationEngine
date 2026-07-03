@@ -1,0 +1,73 @@
+Question 2 (Hard)
+Tax Calculation Engine
+
+Pattern: Strategy
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building a taxation engine for an accounting platform.
+Tax calculation differs based on country.
+Business rules frequently change.
+
+Supported Countries
+India
+USA
+Germany
+UK
+Singapore
+
+Every country has different
+
+GST
+VAT
+State Tax
+Luxury Tax
+Import Duty
+Each strategy implements
+calculateTax(Invoice invoice)
+
+Example
+
+TaxCalculator calculator = new TaxCalculator(new IndiaTaxStrategy());
+
+double tax = calculator.calculate(invoice);
+
+Later
+
+calculator.setStrategy(new GermanyTaxStrategy());
+
+without changing client code.
+
+Requirements
+
+Support
+calculateTax()
+estimateTax()
+setStrategy()
+
+Constraints
+Tax rules are independent.
+New country should require only one new strategy.
+TaxCalculator should know nothing about tax formulas.
+
+Folder Structure
+
+TaxStrategy.java
+IndiaTaxStrategy.java
+USATaxStrategy.java
+GermanyTaxStrategy.java
+UKTaxStrategy.java
+SingaporeTaxStrategy.java
+Invoice.java
+TaxCalculator.java
+Main.java
+
+Interview Follow-ups
+
+How would you load strategies dynamically?
+What if tax rates come from a database?
+Can strategies maintain state?
+How would you version tax rules?
+How would you unit test each strategy?

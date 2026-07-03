@@ -1,0 +1,94 @@
+Examples from real systems:
+
+Spring Events
+Kafka consumers
+RabbitMQ subscribers
+Redis Pub/Sub
+WebSocket notifications
+Stock exchanges
+Notification systems
+Cache invalidation
+CI/CD event pipelines
+Domain Events (DDD)
+
+
+Question 1 (Medium-Hard)
+Stock Trading Notification System
+
+Pattern: Observer
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building a stock trading platform.
+
+Users can subscribe to stocks they are interested in.
+
+Whenever the stock price changes, every subscribed user should immediately receive an update.
+
+Subject
+
+Stock
+Each stock contains
+Stock Symbol
+Current Price
+Volume
+
+Market Status
+Observer
+Investor
+
+Each investor can subscribe to
+
+Reliance
+TCS
+Infosys
+Apple
+Tesla
+
+Requirements
+
+Support
+subscribe()
+unsubscribe()
+notifyObservers()
+updatePrice()
+
+
+Example
+
+Stock reliance = new Stock("RELIANCE");
+Investor john = new Investor("John");
+Investor alice = new Investor("Alice");
+
+reliance.subscribe(john);
+reliance.subscribe(alice);
+reliance.updatePrice(2500);
+
+Both investors receive the update.
+
+Constraints
+Multiple observers per stock.
+One investor can subscribe to multiple stocks.
+Duplicate subscriptions are not allowed.
+Unsubscribe should stop future notifications.
+Notification should include old price and new price.
+
+Folder Structure
+
+Observer.java
+Investor.java
+Subject.java
+Stock.java
+Main.java
+
+Interview Follow-ups
+
+What if one observer throws an exception?
+Should notifications be synchronous or asynchronous?
+How would you avoid blocking slow observers?
+Should notification order be guaranteed?
+How would Kafka solve this differently?
+How would you prevent duplicate subscriptions?
+Would you use a List or Set to store observers?

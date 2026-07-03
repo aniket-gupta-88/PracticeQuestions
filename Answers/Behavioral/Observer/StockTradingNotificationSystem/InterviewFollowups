@@ -1,0 +1,31 @@
+Interview Follow-ups
+1. What if one observer throws an exception?
+If an observer throws an unhandled exception mid-loop, it can crash the notification loop, blocking all subsequent observers in the queue from receiving the update. To prevent this, wrap the notification step in a try-catch block inside the subject's loop (as shown in our notifyObservers method). This isolates runtime failures to the broken observer and ensures the remaining subscribers are notified successfully.
+
+2. Should notifications be synchronous or asynchronous?
+It depends on your scale:
+
+Synchronous: Best for simple setups where observers run lightweight, instant operations. It guarantees predictable ordering but blocks the main subject thread until all notifications complete.
+
+Asynchronous: Essential for high-performance production environments. Processing updates asynchronously (e.g., via a thread pool or an event loop) prevents a single slow observer from blocking market data feeds.
+
+3. How would you avoid blocking slow observers?
+Instead of pushing updates directly over network sockets inside the main market thread, you can give each observer its own in-memory message queue (like a LinkedBlockingQueue). The subject simply drops the event packet into each observer's queue and returns immediately. A background worker thread associated with each observer then processes updates out of its queue at its own pace.
+
+4. Should notification order be guaranteed?
+For standard trading feeds, strict notification ordering is generally not required. However, if your use case demands reliable ordering, you should use an ordered collection like a CopyOnWriteArrayList to store your observers. Keep in mind that enforcing sequential order sequentially can slow down overall system throughput.
+
+5. How would Kafka solve this differently?
+Using a distributed message broker like Apache Kafka completely decouples publishers from subscribers:
+
+Stocks function as Producers, publishing ticks to specific event channels called Topics (e.g., stock-prices-v1).
+
+Investors run inside independent Consumer Groups that pull data asynchronously from Kafka partitions.
+
+Kafka handles backpressure, message durability, network failures, and cluster scaling automatically, removing the need to manage subscriber lists in your application memory.
+
+6. How would you prevent duplicate subscriptions?
+Instead of tracking observers inside a flat list and writing manually loop validation checks, use a Set collection architecture like Set<Observer> or ConcurrentHashMap.newKeySet(). A set naturally enforces object uniqueness using standard hashCode() and equals() lookups, automatically blocking duplicate subscription requests.
+
+7. Would you use a List or Set to store observers?
+A Set is the better choice for this design. A Set guarantees that an observer cannot subscribe multiple times accidentally, which would cause duplicate notifications for the same event. Using a concurrent set implementation, like CopyOnWriteArraySet, ensures your observer list remains safe to traverse and modify even when accessed across multiple concurrent background execution threads.

@@ -1,0 +1,73 @@
+Question 1 (Medium-Hard)
+Game Save & Restore System
+
+Pattern: Memento
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design the save/load functionality for a role-playing game.
+
+A player should be able to save progress at any time and later restore from any saved checkpoint.
+
+The save system should not expose or modify the player's internal fields directly.
+
+Player State
+Health
+Mana
+Level
+
+Experience
+
+Position
+Inventory
+Current Weapon
+Components
+Originator
+Player
+Creates and restores snapshots.
+Memento
+
+Stores a snapshot of the player's state.
+
+Caretaker
+SaveManager
+
+Stores multiple save slots.
+
+Requirements Support
+
+save()
+restore()
+listSaves()
+deleteSave()
+
+Example
+player.save();
+player.move();
+player.levelUp();
+player.restore();
+
+The player should return to the exact saved state.
+
+Constraints
+The SaveManager cannot modify the snapshot contents.
+The Player should be the only class that understands the snapshot.
+Support multiple save points.
+Restoring one save should not affect the others.
+
+Folder Structure
+
+Player.java
+GameSave.java
+SaveManager.java
+Main.java
+
+Interview Follow-ups
+
+Should the snapshot be immutable?
+What if the inventory contains mutable objects?
+How would you compress save files?
+How would you support auto-save?
+How would you version save formats?

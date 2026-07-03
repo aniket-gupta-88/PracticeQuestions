@@ -1,0 +1,96 @@
+Real-world examples:
+
+Spring Security Filter Chain ⭐⭐⭐⭐⭐
+Servlet Filters ⭐⭐⭐⭐⭐
+Spring MVC Interceptors
+Netty Pipeline
+Validation Pipeline
+API Gateway Filters
+Logging Middleware
+Exception Handling Pipeline
+Loan Approval Workflow
+Request Processing Pipeline
+
+Question 1 (Medium-Hard)
+Loan Approval Workflow
+
+Pattern: Chain of Responsibility
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a loan approval system.
+
+A loan application passes through multiple approval levels.
+
+Each approver decides whether to
+
+Approve
+Reject
+Escalate to the next approver
+
+Approval Levels
+Relationship Manager
+↓
+Branch Manager
+↓
+Regional Manager
+↓
+Head Office
+
+Loan Request
+Contains
+Applicant Name
+Credit Score
+Loan Amount
+Monthly Income
+Existing EMI
+
+Employment Type
+Rules (example)
+
+Relationship Manager
+
+Loan <= 2 Lakhs
+
+Branch Manager
+
+Loan <= 10 Lakhs
+
+Regional Manager
+
+Loan <= 50 Lakhs
+
+Head Office
+
+Everything above
+Requirements
+Support
+approve(LoanApplication)
+setNext(Approver)
+
+Constraints
+Each approver decides independently.
+If unable to approve, forward to next approver.
+Chain can be configured dynamically.
+If nobody approves, reject.
+Client knows only the first approver.
+
+Folder Structure
+
+LoanApplication.java
+Approver.java
+RelationshipManager.java
+BranchManager.java
+RegionalManager.java
+HeadOfficeManager.java
+Main.java
+
+Interview Follow-ups
+
+What if approval rules come from a database?
+Can handlers stop the chain early?
+How would you log every decision?
+Can multiple handlers process the same request?
+How would you unit test each handler?

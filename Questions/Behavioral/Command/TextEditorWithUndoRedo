@@ -1,0 +1,98 @@
+Real-world usages include:
+
+Undo/Redo in editors
+Job schedulers
+Task queues
+Message queues
+Transaction processing
+Spring Batch jobs
+CQRS (Command side)
+Macro recording
+Workflow engines
+
+Question 1 (Medium-Hard)
+Text Editor with Undo/Redo
+
+Pattern: Command
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a simple text editor.
+
+Every user action should be represented as a command.
+
+Supported operations
+Insert Text
+Delete Text
+Replace Text
+
+Each operation must support
+
+execute()
+
+undo()
+Components
+Receiver
+TextEditor
+
+Responsible for actually modifying the document.
+
+Command
+
+Each command should implement
+
+execute()
+undo()
+Invoker
+CommandManager
+
+Responsible for
+
+Execute Commands
+Undo
+Redo
+History
+
+Requirements
+Support
+executeCommand()
+undo()
+redo()
+
+
+Example
+Insert "Hello"
+Insert " World"
+Delete "World"
+
+Undo
+Redo
+
+The editor should correctly restore previous states.
+
+Constraints
+Multiple undo operations.
+Multiple redo operations.
+Executing a new command clears the redo history.
+Each command stores only the state required to undo itself.
+CommandManager should not know editor internals.
+
+Folder Structure
+
+Command.java
+InsertCommand.java
+DeleteCommand.java
+ReplaceCommand.java
+TextEditor.java
+CommandManager.java
+Main.java
+
+Interview Follow-ups
+
+Why not call editor methods directly?
+How would you support macro recording?
+Should undo use one stack or two?
+How much state should each command save?
+How would you persist command history?

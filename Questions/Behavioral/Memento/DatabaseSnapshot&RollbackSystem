@@ -1,0 +1,96 @@
+Question 2 (Hard)
+Database Snapshot & Rollback System
+
+Pattern: Memento
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design a simplified in-memory database that supports creating snapshots and rolling back to any previous snapshot.
+
+Applications should be able to restore the database to an earlier state without exposing its internal storage implementation.
+
+Database State
+Tables
+
+Records
+
+Indexes
+
+Metadata
+Components
+Originator
+Database
+
+Creates and restores snapshots.
+
+Memento
+
+Stores the database snapshot.
+
+Caretaker
+SnapshotManager
+
+Maintains snapshot history.
+
+Requirements
+
+Support
+
+createSnapshot()
+
+restoreSnapshot()
+
+deleteSnapshot()
+
+listSnapshots()
+
+Example
+database.insert(...);
+
+database.createSnapshot();
+
+database.update(...);
+
+database.delete(...);
+
+database.restoreSnapshot(snapshotId);
+
+The database should return to the exact state captured in that snapshot.
+
+Constraints
+Snapshots must be immutable.
+The snapshot manager cannot inspect or modify snapshot contents.
+Multiple snapshots should coexist independently.
+Restoring an old snapshot should not corrupt newer ones.
+Folder Structure
+Database.java
+
+DatabaseSnapshot.java
+
+SnapshotManager.java
+
+Main.java
+DatabaseSnapshot.java
+public class DatabaseSnapshot {
+
+}
+Database.java
+public class Database {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+How would you avoid copying the entire database every time?
+Would you use full snapshots or incremental (delta) snapshots?
+How would you support concurrent reads during rollback?
+How would you persist snapshots to disk?
+How would you handle very large datasets?

@@ -1,0 +1,1 @@
+public record ImportReport(String fileName, int recordsProcessed, long executionTimeMs, String status) {}

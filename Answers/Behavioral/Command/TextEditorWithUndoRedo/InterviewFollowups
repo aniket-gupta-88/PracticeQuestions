@@ -1,0 +1,15 @@
+Interview Follow-ups
+1. Why not call editor methods directly?
+Calling receiver methods directly tightly couples your UI interaction layer to your core document models. This coupling makes it impossible to implement cross-cutting operational features like action histories, dynamic transaction routing, transaction queuing, macro recording, or network synchronization without writing messy, duplicate code.
+
+2. How would you support macro recording?
+Because each user interaction is encapsulated as a standalone command object, you can support macro recording by capturing these objects sequentially into an ordered array or list (List<Command>). To play back the recorded macro, you simply loop through the collection and call .execute() on each command object in sequence against a target editor instance.
+
+3. Should undo use one stack or two?
+It requires two separate stacks: an Undo Stack and a Redo Stack. When an action is executed normally, it is pushed to the Undo Stack. When you trigger an undo operation, that object is popped off the Undo Stack, reversed, and pushed onto the Redo Stack. This allows you to step back and forth through your action history seamlessly in both directions.
+
+4. How much state should each command save?
+Each command should save the bare minimum delta state required to reverse its specific operation. For example, an InsertCommand only needs to store the starting position and the length of the text it added, while a DeleteCommand must save the exact string fragment it removed. Storing small, targeted state deltas keeps the system highly memory-efficient, avoiding the performance issues of saving full document snapshots.
+
+5. How would you persist command history?
+To persist command history across system restarts or transmit it over a network, you can convert your commands into a serializable data format like JSON or Protocol Buffers. By saving an ordered list of these serialized actions to disk (e.g., [{"type":"INSERT","pos":0,"val":"Hello"}]), you can completely reconstruct the document's state on startup by loading the log and replaying the commands sequentially.

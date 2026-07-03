@@ -1,0 +1,28 @@
+Interview Follow-ups
+1. Where should ATM balance be stored?
+The definitive user account ledger balances must never be stored inside the terminal hardwire memory. The ATM retains only local telemetry variables tracking its internal physical paper currency count (cashBalance). User account metrics live securely behind transactional banking relational databases reached via encrypted network API gateways.
+
+2. How would you support multiple transaction types?
+Instead of adding individual, rigid methods like withdraw() or deposit() to your state interfaces, abstract your operations by applying the Command Design Pattern. Define a single generic interface method—such as executeTransaction(TransactionCommand command)—allowing the state architecture to support arbitrary transaction types (Balance Inquiries, Fund Transfers, Mini-Statements) cleanly without modifying existing state classes.
+
+3. How would you make this thread-safe?
+To prevent race conditions where concurrent network operations or rapid user inputs could trigger dual state jumps, use standard thread synchronization methods. Enforce thread safety by using explicit locking mechanisms, such as wrapping the context configuration state alterations inside a ReentrantLock block or using a synchronized block inside the ATM execution class:
+
+Java
+public synchronized void setState(ATMState state) {
+    this.currentState = state;
+}
+4. What if cash runs out during withdrawal?
+Before initiating physical dispenser hardware commands, the system executes an inventory checkpoint validation step inside PinVerifiedState. If a user requests a ₹5,000 withdrawal but the vault only holds ₹2,000, the machine flags an error message, returns the card, and keeps the user's bank ledger untouched, preventing incomplete physical dispensations.
+
+5. How would you model a timeout that ejects the card automatically?
+You can model session timeouts by integrating a background scheduled worker loop within the context initialization:
+
+When entering CardInsertedState, initialize and start a thread-safe ScheduledFuture countdown timer (e.g., set to 30 seconds).
+
+Every valid user interaction resets the timer back to its full duration.
+
+If the countdown finishes without user input, the timer thread calls atm.ejectCard() automatically from the background, returning the card and reverting the machine back to IdleState.
+
+6. How would you log state transitions for auditing?
+You can handle transition logging cleanly by applying a Centralized Transition Hook inside the ATM context manager (as seen in our setState implementation). By filtering all transition changes through a single setter method, you can write centralized hooks to log every state update to secure, write-only append logs or centralized audit databases for security tracking.

@@ -1,0 +1,19 @@
+Interview Follow-ups
+1. Should the snapshot be immutable?
+Yes, absolutely. If the Memento snapshot object is mutable, external systems or concurrent processes could accidentally alter save file properties mid-transit. Enforcing absolute immutability guarantees that data checkpoints remain highly accurate and protected against unintended side effects throughout their lifecycle.
+
+2. What if the inventory contains mutable objects?
+If the inventory collection contains mutable custom objects (like an instance of an Item class with its own stats), simply copying the collection reference (List.copyOf()) is insufficient. It leaves you vulnerable to data mutations across snapshots. To fix this, you must explicitly iterate through the collection and save deep-cloned copies of each object inside the Memento.
+
+3. How would you compress save files?
+To write high-scale game saves efficiently to disk, you can serialize your Memento state using structured binary formats like Protocol Buffers or standard JSON bytes. You can then stream these bytes through a compression filter, such as GZIPOutputStream, to compress the file size before writing it to permanent storage.
+
+4. How would you support auto-save?
+You can support background auto-saves by using an asynchronous event-driven layout:
+
+Configure a background scheduler (e.g., a thread-safe ScheduledExecutorService) to run periodically every 5 minutes.
+
+Alternatively, subscribe to core transactional game event hooks (like onZoneTransition() or onBossDefeated()). When triggered, the engine fires an asynchronous task that safely requests a fresh Memento from the player thread and registers it to disk without interrupting the active frame loop.
+
+5. How would you version save formats?
+To prevent crashes when a game patch updates player state variables, include a persistent version integer field inside your Memento layout (e.g., private final int dataVersion = 3;). When loading a save file, the deserialization factory checks this version token and routes older files through a pipeline of converter modules to update them to the current live runtime format.

@@ -1,0 +1,105 @@
+Question 1 (Medium-Hard)
+Payment Processing Framework
+
+Pattern: Template Method
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a payment processing framework.
+
+Every payment follows the same high-level workflow, but different payment methods implement certain steps differently.
+
+Payment Types
+Credit Card
+
+UPI
+
+Wallet
+
+Net Banking
+Common Payment Workflow
+Validate Payment Request
+
+↓
+
+Authenticate User
+
+↓
+
+Process Payment
+
+↓
+
+Generate Receipt
+
+↓
+
+Send Notification
+
+↓
+
+Audit Transaction
+
+Only the authentication and payment processing steps vary between payment methods.
+
+Requirements
+
+Create an abstract base class
+
+PaymentProcessor
+
+that defines the template method
+
+processPayment()
+
+The workflow order must never change.
+
+Subclasses implement
+
+authenticate()
+
+executePayment()
+
+Optional hook methods
+
+beforeProcessing()
+
+afterProcessing()
+Constraints
+Client calls only processPayment().
+Subclasses must not change the algorithm sequence.
+Common logic should remain in the base class.
+Folder Structure
+PaymentProcessor.java
+
+CreditCardProcessor.java
+
+UPIPaymentProcessor.java
+
+WalletPaymentProcessor.java
+
+NetBankingProcessor.java
+
+PaymentRequest.java
+
+Main.java
+PaymentProcessor.java
+public abstract class PaymentProcessor {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+Why Template Method instead of Strategy?
+Which methods should be final?
+What are hook methods?
+What if one payment type skips authentication?
+How does Spring use this pattern?

@@ -1,0 +1,75 @@
+Question 2 (Hard)
+Data Import Framework
+
+Pattern: Template Method
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+You are building a data import framework.
+
+Different file formats are supported, but every import follows the same overall process.
+
+Supported Formats
+CSV
+JSON
+XML
+Excel
+
+Common Import Workflow
+Open File
+↓
+Validate File
+↓
+Parse Data
+↓
+Transform Data
+↓
+Persist Data
+↓
+Generate Import Report
+↓
+Close Resources
+
+Only these steps differ by file type:
+Parse Data
+Validate File
+Everything else is common.
+
+Requirements
+
+Create an abstract class
+DataImporter
+with a template method
+importData()
+
+Subclasses implement
+validate()
+parse()
+Optional hooks
+beforeImport()
+afterImport()
+
+Constraints
+Import sequence must never change.
+Common logic should not be duplicated.
+Resource cleanup should always happen, even on failure.
+
+Folder Structure
+
+DataImporter.java
+CSVImporter.java
+JSONImporter.java
+XMLImporter.java
+ExcelImporter.java
+ImportReport.java
+Main.java
+
+Interview Follow-ups
+
+How would you guarantee cleanup if parsing throws an exception?
+Where would you implement logging?
+How would you add support for YAML?
+Which methods should be abstract and which concrete?
+How would you test the template independently of subclasses?

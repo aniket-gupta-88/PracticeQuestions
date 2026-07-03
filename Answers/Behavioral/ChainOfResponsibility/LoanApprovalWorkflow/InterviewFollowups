@@ -1,0 +1,15 @@
+Interview Follow-ups
+1. What if approval rules come from a database?
+Instead of hardcoding threshold values (like 200000 or 1000000) inside the class logic, you make the handlers dynamic. When your application initializes or builds the chain, each handler can query a database table or configuration cache to load its specific approval limits. This allows you to adjust the approval rules at runtime without modifying or redeploying your code.
+
+2. Can handlers stop the chain early?
+Yes, absolutely. A handler can stop the chain at any point by intentionally choosing not to call its escalate() helper method. This is standard practice for handling explicit rejections—such as a low credit score or a high debt-to-income ratio—where the current handler halts execution immediately to reject the application, preventing further review by upper management.
+
+3. How would you log every decision?
+You can handle logging cleanly by applying the Template Method Pattern inside the base abstract Approver class (as seen in our processLoanApplication method). By handling execution routing in the base class, you can write centralized logging hooks that automatically record telemetry data before and after each evaluate() step, capturing exactly which tier accepted, rejected, or escalated the request.
+
+4. Can multiple handlers process the same request?
+Yes. While this workflow uses a single-approver model, you can easily modify the design to support all-inclusive processing. To do this, change the implementation so that a handler performs its specific task (e.g., Fraud Auditing, Collateral Verification) and then calls super.escalate() regardless of the outcome, allowing the request to pass through every single handler in the chain sequentially.
+
+5. How would you unit test each handler?
+To test handlers efficiently in isolation, you must decouple them from their downstream dependencies. In your unit test configuration, instantiate the target handler (e.g., BranchManager) and set its successor (setNext) to a Mock Approver. This allows your assertions to verify whether the handler under test successfully processes the request locally or correctly escalates it to the mock object as expected.

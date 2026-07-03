@@ -1,0 +1,15 @@
+Interview Follow-ups
+1. How would you prioritize events?
+Instead of processing actions line-by-line, the Hub can route incoming events through a thread-safe PriorityBlockingQueue. Critical safety alarms (like SMOKE_DETECTED or GAS_LEAK) are assigned the highest priority token values. This ensures they leapfrog standard convenience routines (like turning on a light) and execute immediately under heavy system load.
+
+2. Should the hub be synchronous or asynchronous?
+Production hubs should utilize an asynchronous event-driven loop (e.g., using Java's Executor Services or Reactive Streams like Project Reactor). If a specific device experiences a network drop or delays responding to a command, a synchronous hub would freeze entirely. An asynchronous hub fires commands concurrently and avoids locking the system thread pool.
+
+3. How would you support multiple homes?
+Instead of creating a massive, single global hub instance, make the architecture multitenant by containerizing each property. You can instantiate an independent SmartHomeHub object per home profile. These localized home hubs are then linked to a centralized cloud routing registry service managed via unique HomeId identifiers.
+
+4. How would you prevent event loops?
+An event loop occurs when Device A triggers the Hub, which commands Device B, which inadvertently triggers an event that loops back to Device A. To prevent this, you can apply a command-suppression flag or append execution tracking metadata to incoming requests. Alternatively, enforce a strict rule where the Hub only allows structural commands to be sent downstream, blocking devices from generating new cascading event notifications mid-cycle.
+
+5. Should devices register dynamically?
+Yes. To prevent hardcoding device lists, implement a Plugin Architecture using standard network discovery protocols like UPnP (Universal Plug and Play) or mDNS. When a device boots up on the home network, it broadcasts its capabilities profile. The hub dynamically catches this broadcast, instantiates the corresponding proxy driver object, and registers it into its active tracking map automatically.

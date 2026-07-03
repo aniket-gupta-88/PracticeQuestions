@@ -1,0 +1,79 @@
+Question 1 (Medium-Hard)
+Smart Home Automation Hub
+
+Pattern: Mediator
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a smart home system.
+
+Devices should not communicate directly with each other.
+
+Instead, every device communicates through a central SmartHomeHub.
+
+Devices
+Light
+Fan
+AC
+Door Lock
+Motion Sensor
+Smoke Detector
+
+Example Scenarios
+Motion Detected
+↓
+Hub receives event
+↓
+Turn ON hallway light
+↓
+Start camera recording
+
+Smoke Detected
+↓
+Hub
+↓
+Turn OFF AC
+↓
+Unlock Doors
+↓
+Activate Alarm
+
+Requirements
+Create
+Mediator
+SmartHomeHub
+Device
+
+Support
+sendEvent()
+receiveEvent()
+registerDevice()
+removeDevice()
+
+Constraints
+Devices never reference each other directly.
+New devices should be easy to add.
+The hub decides what actions to trigger.
+Multiple devices may react to a single event.
+
+Folder Structure
+Mediator.java
+SmartHomeHub.java
+Device.java
+Light.java
+Fan.java
+AC.java
+DoorLock.java
+MotionSensor.java
+SmokeDetector.java
+Main.java
+
+Interview Follow-ups
+
+How would you prioritize events?
+Should the hub be synchronous or asynchronous?
+How would you support multiple homes?
+How would you prevent event loops?
+Should devices register dynamically?

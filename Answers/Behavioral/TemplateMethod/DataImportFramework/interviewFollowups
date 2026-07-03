@@ -1,0 +1,19 @@
+Interview Follow-ups
+1. How would you guarantee cleanup if parsing throws an exception?
+As shown in our implementation, resource cleanup is guaranteed by wrapping the entire processing sequence in a structural try-catch-finally block inside the abstract parent template method. Placing the closeResources() routine within the finally block ensures that system file streams are safely deallocated and closed, even if parsing throws an unhandled exception midway through execution.
+
+2. Where would you implement logging?
+Logging should be implemented directly within the abstract base class methods rather than inside individual format classes. Centralizing logs within common steps like openFile, persistData, and the catch blocks allows you to capture standardized metrics across all importers automatically, avoiding duplicate log statements across your subclasses.
+
+3. How would you add support for YAML?
+The framework is designed to make adding support for new file formats simple and low-risk. To support YAML, you simply create a new subclass—YAMLImporter—that extends DataImporter and implements the abstract validateFile() and parseData() methods. You don't need to modify any existing framework code, which perfectly respects the Open/Closed Principle.
+
+4. Which methods should be abstract and which concrete?
+final Concrete Template Method: The main importData() entry point must be concrete and marked final so subclasses cannot override or change the processing order.
+
+Common Methods: Core workflows like openFile(), transformData(), and closeResources() should be concrete because their logic remains identical across all file types.
+
+Primitive Processing Steps: Structural format hooks like validateFile() and parseData() must be abstract, forcing each format subclass to provide its own custom implementation.
+
+5. How would you test the template independently of subclasses?
+To test the abstract base class independently, create a lightweight Mock Subclass inside your test suite. This mock implementation returns deterministic stub data from validateFile() and parseData(). You can then run your assertions against this mock instance to verify that the core pipeline opens files, maps transformations, handles errors, and closes resources in the exact sequence expected.

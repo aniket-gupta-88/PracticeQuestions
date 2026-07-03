@@ -1,0 +1,144 @@
+Question 2 (Hard)
+Distributed Job Scheduler
+
+Pattern: Command
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design a background job scheduler similar to those used by backend systems.
+
+Different jobs perform different tasks, but the scheduler should treat them uniformly.
+
+Supported Jobs
+Send Email
+
+Generate Invoice
+
+Sync Database
+
+Backup Files
+
+Generate Reports
+
+Process Payments
+
+Each job implements
+
+execute()
+
+cancel()
+
+retry()
+Components
+Receiver
+
+Actual services
+
+EmailService
+
+InvoiceService
+
+BackupService
+
+DatabaseService
+
+PaymentService
+Command
+
+Each job wraps a receiver and exposes a common interface.
+
+Invoker
+JobScheduler
+
+Responsibilities
+
+Queue Jobs
+
+Execute Jobs
+
+Retry Failed Jobs
+
+Cancel Pending Jobs
+
+Maintain Job History
+Requirements
+
+Support
+
+submit()
+
+executeNext()
+
+cancelJob()
+
+retryFailedJobs()
+
+showHistory()
+
+
+Example
+
+scheduler.submit(
+        new SendEmailCommand(...));
+
+scheduler.submit(
+        new BackupDatabaseCommand(...));
+
+scheduler.executeNext();
+
+The scheduler should execute jobs without knowing their concrete implementation.
+
+Constraints
+Jobs execute in FIFO order.
+Failed jobs move to a retry queue.
+Completed jobs are recorded in history.
+Cancelled jobs should not execute.
+Scheduler depends only on the Command interface.
+Folder Structure
+Command.java
+
+SendEmailCommand.java
+
+GenerateInvoiceCommand.java
+
+BackupCommand.java
+
+PaymentCommand.java
+
+EmailService.java
+
+InvoiceService.java
+
+BackupService.java
+
+PaymentService.java
+
+JobScheduler.java
+
+Main.java
+Command.java
+public interface Command {
+
+}
+JobScheduler.java
+public class JobScheduler {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+How would you prioritize jobs?
+How would you support delayed or scheduled execution?
+How would you execute jobs concurrently?
+How would you persist jobs across restarts?
+How would you guarantee exactly-once execution?
+How would you implement retries with exponential backoff?
+How would this compare to Quartz or Spring Batch?

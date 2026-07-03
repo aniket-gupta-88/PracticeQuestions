@@ -1,0 +1,94 @@
+Question 2 (Hard)
+HTTP Request Validation Pipeline (Spring Security Style)
+
+Pattern: Chain of Responsibility
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design a request processing pipeline similar to Spring Security's filter chain.
+
+Every incoming HTTP request passes through multiple filters.
+
+Each filter can
+
+Reject the request
+Modify the request
+Pass it to the next filter
+
+Filters
+Logging Filter
+↓
+Authentication Filter
+↓
+Authorization Filter
+↓
+Rate Limiting Filter
+↓
+Request Validation Filter
+↓
+Audit Filter
+↓
+Business Handler
+Request
+
+Contains
+
+JWT Token
+
+Headers
+Request Body
+Client IP
+Request URL
+User Role
+
+Requirements
+Every filter implements
+handle(HttpRequest request)
+
+Rules
+Logging Filter
+Always logs request
+Authentication Filter
+Reject if JWT missing
+Authorization Filter
+
+Reject if role not allowed
+Rate Limiter
+Reject if limit exceeded
+Validation Filter
+Reject invalid payload
+Audit Filter
+Store audit log
+Business Handler
+Process request
+
+Constraints
+Filters execute in order.
+Any filter may stop the chain.
+New filters should be easy to insert.
+Existing filters should not be modified.
+Client creates the chain once and invokes only the first filter.
+
+Folder Structure
+Handler.java
+LoggingFilter.java
+AuthenticationFilter.java
+AuthorizationFilter.java
+RateLimiterFilter.java
+ValidationFilter.java
+AuditFilter.java
+BusinessHandler.java
+HttpRequest.java
+Main.java
+
+Interview Follow-ups
+
+How does Spring Security implement this?
+Should handlers be stateless?
+How would you make filters configurable?
+Can filters run in parallel?
+How would you add exception handling?
+How would you measure execution time of each filter?
+How would you skip filters for specific endpoints?

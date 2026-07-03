@@ -1,0 +1,85 @@
+Payment gateways
+Authentication providers
+Compression algorithms
+Sorting strategies
+Tax engines
+Pricing engines
+Recommendation systems
+Retry policies
+Rate limiting algorithms
+Load balancing algorithms
+
+Question 1 (Medium-Hard)
+Dynamic Pricing & Discount Engine
+
+Pattern: Strategy
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+You are building an e-commerce platform.
+Different users receive different discount calculations.
+The discount algorithm changes based on business rules.
+
+Supported Discount Strategies
+
+Regular Customer
+Premium Customer
+Gold Member
+Festival Offer
+Coupon Discount
+Flash Sale
+
+Every strategy should implement calculateDiscount(Order order)
+
+Example
+PricingEngine engine = new PricingEngine(new PremiumCustomerStrategy());
+
+double discount = engine.calculate(order);
+
+Business may combine strategies like
+Festival
++
+Coupon
++
+Premium
+
+Only one pricing engine should exist.
+
+The algorithm should be replaceable at runtime.
+
+Requirements
+
+Support
+setStrategy()
+calculate()
+previewDiscount()
+
+Constraints
+
+PricingEngine should not use if-else.
+New strategy should not modify existing code.
+Client decides strategy.
+Easy to add future strategies.
+
+Folder Structure
+
+PricingStrategy.java
+RegularStrategy.java
+PremiumStrategy.java
+GoldStrategy.java
+FestivalStrategy.java
+CouponStrategy.java
+FlashSaleStrategy.java
+PricingEngine.java
+Order.java
+Main.java
+
+Interview Follow-ups
+
+Why Strategy instead of Factory?
+How would you combine multiple strategies?
+Should strategies be stateless?
+How would Spring inject strategies?
+Can strategies be selected from configuration?

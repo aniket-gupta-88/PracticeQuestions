@@ -1,0 +1,94 @@
+Question 2 (Hard)
+ATM Machine
+
+Pattern: State
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design the software for an ATM machine.
+
+The ATM behaves differently depending on its current state.
+
+States
+
+Idle
+Card Inserted
+PIN Verified
+Transaction Selected
+Cash Dispensed
+
+Out Of Service
+
+Operations
+insertCard()
+enterPin()
+selectTransaction()
+withdraw()
+deposit()
+ejectCard()
+refillCash()
+
+Valid Flow
+
+Idle
+↓
+Insert Card
+↓
+Enter PIN
+↓
+Select Transaction
+↓
+Withdraw Cash
+↓
+Eject Card
+↓
+Idle
+
+Invalid Examples
+
+Withdraw without card
+Withdraw before PIN
+Enter PIN twice
+Insert card when one already exists
+Withdraw when ATM has no cash
+should throw an exception.
+
+Requirements
+
+Each state decides which operations are allowed.
+
+Example
+
+IdleState
+insertCard() ✓
+withdraw() ✗
+enterPin() ✗
+
+Constraints
+No giant switch statement.
+ATM delegates behavior to the current state.
+Invalid operations should fail gracefully.
+State transition logic should remain inside state classes.
+
+Folder Structure
+
+ATMState.java
+IdleState.java
+CardInsertedState.java
+PinVerifiedState.java
+TransactionSelectedState.java
+CashDispensedState.java
+OutOfServiceState.java
+ATM.java
+Main.java
+
+Interview Follow-ups
+
+Where should ATM balance be stored?
+How would you support multiple transaction types?
+How would you make this thread-safe?
+What if cash runs out during withdrawal?
+How would you model a timeout that ejects the card automatically?
+How would you log state transitions for auditing?

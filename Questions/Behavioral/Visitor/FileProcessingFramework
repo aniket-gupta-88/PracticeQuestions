@@ -1,0 +1,111 @@
+Question 2 (Hard)
+File Processing Framework
+
+Pattern: Visitor
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design a file processing framework.
+
+The supported file types rarely change, but the system frequently introduces new processing operations.
+
+File Types
+PDF
+
+Word
+
+Image
+
+Video
+
+Future operations include
+
+Compress
+
+Encrypt
+
+Virus Scan
+
+OCR
+
+Metadata Extraction
+
+Thumbnail Generation
+
+Backup
+
+Watermark
+
+Instead of putting every operation inside every file class, use the Visitor pattern.
+
+Requirements
+
+Each file implements
+
+accept(FileVisitor visitor)
+
+Implement initially
+
+CompressionVisitor
+
+VirusScanVisitor
+
+Later developers should be able to add
+
+EncryptionVisitor
+
+OCRVisitor
+
+WatermarkVisitor
+
+MetadataVisitor
+
+without changing any file classes.
+
+Constraints
+File hierarchy remains stable.
+Operations evolve frequently.
+Each visitor performs one responsibility.
+Files only expose accept().
+Folder Structure
+File.java
+
+PDFFile.java
+
+WordFile.java
+
+ImageFile.java
+
+VideoFile.java
+
+FileVisitor.java
+
+CompressionVisitor.java
+
+VirusScanVisitor.java
+
+Main.java
+File.java
+public interface File {
+
+}
+FileVisitor.java
+public interface FileVisitor {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+Why not store processing methods inside each file class?
+What if a new file type (AudioFile) is introduced?
+Which change is easier with Visitor: new operations or new element types?
+How does Visitor implement Double Dispatch?
+How would you make visitors stateless?

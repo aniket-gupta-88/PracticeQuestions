@@ -1,0 +1,131 @@
+Question 2 (Hard)
+Kafka-like Event Notification System
+
+Pattern: Observer
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design a simplified event-driven messaging system similar to Kafka.
+
+Applications publish events to topics.
+
+Consumers subscribe to topics.
+
+Whenever a new event is published, all subscribed consumers should receive it.
+
+Publisher
+
+Applications publish events
+
+OrderCreated
+
+PaymentCompleted
+
+ShipmentCreated
+
+UserRegistered
+
+EmailSent
+Topics
+orders
+
+payments
+
+shipping
+
+users
+
+notifications
+Subscribers
+Inventory Service
+
+Notification Service
+
+Analytics Service
+
+Billing Service
+
+Fraud Detection Service
+
+Example
+
+EventBus bus = new EventBus();
+
+bus.subscribe("orders", inventoryService);
+
+bus.subscribe("orders", analyticsService);
+
+bus.publish("orders",
+            new OrderCreated(...));
+
+Both services should receive the event.
+
+Requirements
+
+Support
+
+subscribe()
+
+unsubscribe()
+
+publish()
+
+notifySubscribers()
+
+createTopic()
+
+deleteTopic()
+
+Constraints
+Multiple subscribers per topic.
+One subscriber can subscribe to many topics.
+Topics are created dynamically.
+Publishing should notify only subscribers of that topic.
+Publishing to a topic with no subscribers should not fail.
+Subscribers should not know about each other.
+Publishers should not know who the subscribers are.
+Folder Structure
+Event.java
+
+Topic.java
+
+Observer.java
+
+Subscriber.java
+
+Publisher.java
+
+EventBus.java
+
+Main.java
+Observer.java
+public interface Observer {
+
+}
+Topic.java
+public class Topic {
+
+}
+EventBus.java
+public class EventBus {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+How would you make publishing asynchronous?
+Should subscribers acknowledge receipt?
+How would you retry failed notifications?
+How would you guarantee event ordering?
+How would Kafka partition topics?
+How would you support multiple consumer groups?
+How would you prevent one slow subscriber from blocking others?
+How would you make this thread-safe?

@@ -1,0 +1,149 @@
+Real-world examples:
+
+ATM Machine
+Vending Machine
+Order Lifecycle
+Document Workflow
+Traffic Signals
+Media Player
+TCP Connection
+Elevator
+Online Food Order
+Video Processing Pipeline
+
+
+Question 1 (Medium-Hard)
+Order Lifecycle Management
+
+Pattern: State
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design an order management system for an e-commerce application.
+
+An order moves through several states during its lifecycle.
+
+States
+Created
+
+Paid
+
+Packed
+
+Shipped
+
+Delivered
+
+Cancelled
+
+Each state allows only certain operations.
+
+Operations
+pay()
+
+pack()
+
+ship()
+
+deliver()
+
+cancel()
+
+getStatus()
+Valid Transitions
+Created
+   │
+   ├── pay() ─────► Paid
+   │
+   └── cancel() ─► Cancelled
+
+
+Paid
+   │
+   ├── pack() ───► Packed
+   │
+   └── cancel() ─► Cancelled
+
+
+Packed
+   │
+   └── ship() ───► Shipped
+
+
+Shipped
+   │
+   └── deliver() ─► Delivered
+Invalid Examples
+Created → deliver()
+
+Paid → deliver()
+
+Cancelled → ship()
+
+Delivered → cancel()
+
+should throw an exception.
+
+Requirements
+
+Support
+
+pay()
+
+pack()
+
+ship()
+
+deliver()
+
+cancel()
+
+setState()
+
+
+Each state object decides what transitions are allowed.
+
+The Order class should not contain long if-else chains.
+
+Folder Structure
+OrderState.java
+
+CreatedState.java
+
+PaidState.java
+
+PackedState.java
+
+ShippedState.java
+
+DeliveredState.java
+
+CancelledState.java
+
+Order.java
+
+Main.java
+OrderState.java
+public interface OrderState {
+
+}
+Order.java
+public class Order {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+Why State instead of Strategy?
+How would you persist the current state?
+Where should transition validation live?
+How would you audit every transition?
+How would you support new states like RETURNED or REFUNDED?

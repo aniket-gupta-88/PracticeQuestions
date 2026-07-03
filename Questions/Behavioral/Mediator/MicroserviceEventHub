@@ -1,0 +1,88 @@
+Question 2 (Hard)
+Microservice Event Hub
+
+Pattern: Mediator
+
+Difficulty: ⭐⭐⭐⭐⭐
+
+Problem
+
+Design a communication hub for microservices.
+
+Microservices should never call each other directly.
+
+Instead, every request passes through a central Event Hub.
+
+Services
+Order Service
+Payment Service
+Inventory Service
+Shipping Service
+Notification Service
+Analytics Service
+
+Example
+
+Order Created
+↓
+Event Hub
+↓
+Inventory Service
+↓
+Payment Service
+↓
+Notification Service
+↓
+Analytics Service
+
+No service knows about the others.
+
+Requirements
+
+Create
+Mediator
+EventHub
+Microservice
+
+Support
+registerService()
+publishEvent()
+subscribe()
+unsubscribe()
+route()
+
+Example
+eventHub.publish(new OrderCreatedEvent(...));
+
+The Event Hub decides which services should receive the event.
+
+Constraints
+
+Services must never call each other directly.
+New services can be added without modifying existing services.
+One event can be routed to multiple services.
+Event Hub owns all routing logic.
+Services depend only on the mediator.
+
+Folder Structure
+
+Mediator.java
+EventHub.java
+Microservice.java
+OrderService.java
+PaymentService.java
+InventoryService.java
+ShippingService.java
+NotificationService.java
+AnalyticsService.java
+Event.java
+Main.java
+
+Interview Follow-ups
+
+How is this different from Observer?
+Should the Event Hub be thread-safe?
+How would you route based on event type?
+How would you add retries for failed deliveries?
+How would you support asynchronous processing?
+How would this evolve into Kafka or RabbitMQ?

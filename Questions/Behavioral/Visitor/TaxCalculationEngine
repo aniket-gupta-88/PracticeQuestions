@@ -1,0 +1,114 @@
+Question 1 (Medium-Hard)
+Tax Calculation Engine
+
+Pattern: Visitor
+
+Difficulty: ⭐⭐⭐⭐☆
+
+Problem
+
+Design a tax calculation framework for an e-commerce application.
+
+The product hierarchy is stable, but the business frequently introduces new operations such as:
+
+GST Calculation
+Import Duty
+Luxury Tax
+Tax Report
+Compliance Audit
+
+You should avoid modifying product classes whenever a new operation is introduced.
+
+Products
+Book
+
+Electronics
+
+Food
+
+Medicine
+
+Each product has
+
+Price
+
+Category
+
+Quantity
+Visitors
+
+Initially implement
+
+GSTVisitor
+
+TaxReportVisitor
+
+Later, new visitors such as
+
+LuxuryTaxVisitor
+
+ImportDutyVisitor
+
+DiscountEligibilityVisitor
+
+should be addable without modifying any product class.
+
+Requirements
+
+Every product supports
+
+accept(ProductVisitor visitor)
+
+Every visitor implements
+
+visit(Book)
+
+visit(Electronics)
+
+visit(Food)
+
+visit(Medicine)
+Constraints
+Product hierarchy should remain unchanged when adding new operations.
+Visitors contain business logic.
+Products only expose accept().
+Folder Structure
+Product.java
+
+Book.java
+
+Electronics.java
+
+Food.java
+
+Medicine.java
+
+ProductVisitor.java
+
+GSTVisitor.java
+
+TaxReportVisitor.java
+
+Main.java
+Product.java
+public interface Product {
+
+}
+ProductVisitor.java
+public interface ProductVisitor {
+
+}
+Main.java
+public class Main {
+
+    public static void main(String[] args) {
+
+    }
+
+}
+Interview Follow-ups
+Why Visitor instead of Strategy?
+What happens when a new Product type is added?
+Why is Visitor good when operations change frequently?
+What is Double Dispatch?
+Can Spring use Visitor?
